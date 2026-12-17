@@ -31,7 +31,7 @@ body {
 }
 
 .container {
-  max-width: 640px;
+  max-width: 1020px;
   margin: 0 auto;
   padding-bottom: 32px;
 }
@@ -86,14 +86,14 @@ header {
 }
 
 .title-group h1 {
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   margin: 0;
   color: var(--primary);
   line-height: 1.25;
 }
 
 .subtitle {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--muted);
   margin-top: 4px;
   font-weight: 500;
@@ -216,13 +216,27 @@ header {
   margin-bottom: 0;
 }
 
+/* Side-by-side layout on desktop/tablet, stacked on mobile */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(270px, 360px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 .card {
   background: var(--card);
   border: 1px solid var(--border);
   border-left: 5px solid var(--primary);
   border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 14px;
+  padding: 18px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
@@ -318,7 +332,7 @@ select:focus {
 }
 
 #drugTitle {
-  font-size: 1.22rem;
+  font-size: 1.25rem;
   margin: 2px 0 10px 0;
   color: var(--primary);
 }
@@ -341,7 +355,7 @@ select:focus {
 }
 
 #recommendation {
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.38;
   margin-top: 4px;

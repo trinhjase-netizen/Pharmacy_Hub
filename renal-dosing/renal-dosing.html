@@ -46,55 +46,57 @@
       </div>
     </details>
 
-    <section class="card" aria-labelledby="inputsTitle">
-      <h2 id="inputsTitle">Patient &amp; Medicine</h2>
+    <div class="layout">
+      <section class="card" aria-labelledby="inputsTitle">
+        <h2 id="inputsTitle">Patient &amp; Medicine</h2>
 
-      <label for="lookup">Search medicines</label>
-      <div class="search-wrap">
-        <input id="lookup" type="search" placeholder="e.g. meropenem, aciclovir" autocomplete="off">
-        <button type="button" class="clear-btn" id="clearSearch" aria-label="Clear search" hidden>&times;</button>
-      </div>
+        <label for="lookup">Search medicines</label>
+        <div class="search-wrap">
+          <input id="lookup" type="search" placeholder="e.g. meropenem, aciclovir" autocomplete="off">
+          <button type="button" class="clear-btn" id="clearSearch" aria-label="Clear search" hidden>&times;</button>
+        </div>
 
-      <label for="drug">Antimicrobial</label>
-      <select id="drug"></select>
-      <div class="count" id="count">Loading drug database...</div>
+        <label for="drug">Antimicrobial</label>
+        <select id="drug"></select>
+        <div class="count" id="count">Loading drug database...</div>
 
-      <label for="modality">Kidney replacement therapy</label>
-      <select id="modality">
-        <option value="crcl">Not on dialysis &mdash; use CrCl</option>
-        <option value="hd">Intermittent haemodialysis</option>
-        <option value="pd">Peritoneal dialysis</option>
-      </select>
+        <label for="modality">Kidney replacement therapy</label>
+        <select id="modality">
+          <option value="crcl">Not on dialysis &mdash; use CrCl</option>
+          <option value="hd">Intermittent haemodialysis</option>
+          <option value="pd">Peritoneal dialysis</option>
+        </select>
 
-      <div id="crclWrap">
-        <label for="crcl">Creatinine clearance (CrCl)</label>
-        <input id="crcl" inputmode="decimal" type="number" min="0" max="300" step="any" placeholder="Enter mL/min">
-        <p class="help">Use a clinically appropriate CrCl estimate (0&ndash;300 mL/min).</p>
-      </div>
+        <div id="crclWrap">
+          <label for="crcl">Creatinine clearance (CrCl)</label>
+          <input id="crcl" inputmode="decimal" type="number" min="0" max="300" step="any" placeholder="Enter mL/min">
+          <p class="help">Use a clinically appropriate CrCl estimate (0&ndash;300 mL/min).</p>
+        </div>
 
-      <p class="help">&ldquo;100%&rdquo; means 100% of the appropriate standard regimen, not a fixed milligram dose.</p>
-    </section>
+        <p class="help">&ldquo;100%&rdquo; means 100% of the appropriate standard regimen, not a fixed milligram dose.</p>
+      </section>
 
-    <section class="card result-card" aria-labelledby="resultTitle">
-      <div class="result-top">
-        <span class="kicker" id="resultTitle">Dosing Recommendation</span>
-        <span class="badge" id="modeBadge">CrCl-based</span>
-      </div>
-      <h2 id="drugTitle">Select an antimicrobial</h2>
+      <section class="card result-card" aria-labelledby="resultTitle">
+        <div class="result-top">
+          <span class="kicker" id="resultTitle">Dosing Recommendation</span>
+          <span class="badge" id="modeBadge">CrCl-based</span>
+        </div>
+        <h2 id="drugTitle">Select an antimicrobial</h2>
 
-      <div class="output" aria-live="polite">
-        <div id="bandName">Ready</div>
-        <div id="recommendation">Choose a medicine and enter CrCl.</div>
-      </div>
+        <div class="output" aria-live="polite">
+          <div id="bandName">Ready</div>
+          <div id="recommendation">Choose a medicine and enter CrCl.</div>
+        </div>
 
-      <h3>Full CrCl reference</h3>
-      <div class="bands" id="bands"></div>
+        <h3>Full CrCl reference</h3>
+        <div class="bands" id="bands"></div>
 
-      <h3>Dialysis reference</h3>
-      <div id="dialysisInfo" class="dialysis"></div>
+        <h3>Dialysis reference</h3>
+        <div id="dialysisInfo" class="dialysis"></div>
 
-      <div id="notes"></div>
-    </section>
+        <div id="notes"></div>
+      </section>
+    </div>
 
     <footer>
       <strong>Source:</strong> Appendix 4: Kidney impairment and antimicrobial dosing, pp. 526&ndash;531, Solomon Islands Antibiotic Guidelines. Local guideline wording and ranges take precedence at numerical boundaries.
