@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#0f766e" />
   <link rel="manifest" href="manifest.json" />
-  <title>Clinical Pharmacy & Nursing Hub</title>
+  <title>Medicines Information Hub</title>
   <style>
     :root {
       --bg: #f4f7f9; --card: #ffffff; --text: #1e293b; --muted: #64748b;
@@ -52,7 +52,7 @@
   <div class="container">
     <header>
       <div class="title-group">
-        <h1>Clinical Reference Hub</h1>
+        <h1>Medicines Information Hub</h1>
         <div class="subtitle" id="lastSyncText">Offline-Ready Ward Tools</div>
       </div>
       <div class="header-actions">
@@ -119,7 +119,6 @@
       lastSyncText.textContent = `Last synced: ${savedSync}`;
     }
 
-    // Automatically refreshes all tool files in the cache without needing to edit sw.js
     async function syncAllTools(isManual = false) {
       if (!navigator.onLine) return;
       if (isManual) {

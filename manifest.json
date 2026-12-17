@@ -1,6 +1,6 @@
 {
-  "name": "Clinical Reference Hub",
-  "short_name": "Clinical Hub",
+  "name": "Medicines Information Hub",
+  "short_name": "Med Info Hub",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f4f7f9",
