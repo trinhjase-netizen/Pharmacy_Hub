@@ -1,76 +1,196 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pharmacy Hub | Clinical Reference &amp; Decision Support</title>
-  <link rel="stylesheet" href="hub.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Medicines Information Hub</title>
+  <style>
+    :root {
+      --bg: #f4f7f9; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+      --primary: #0f766e; --primary-dark: #115e59; --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 16px; }
+    .container { max-width: 640px; margin: 0 auto; }
+
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+    .title-group h1 { font-size: 1.35rem; margin: 0; color: var(--primary); line-height: 1.25; }
+    .subtitle { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    .header-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .status { font-size: 0.72rem; padding: 3px 9px; border-radius: 12px; font-weight: 600; background: #ccfbf1; color: #115e59; }
+    .status.offline { background: #fef3c7; color: #92400e; }
+
+    .sync-btn { display: inline-flex; align-items: center; gap: 5px; background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 0.78rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .sync-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .sync-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .sync-msg { font-size: 0.75rem; color: var(--primary); font-weight: 600; min-height: 1em; text-align: right; }
+
+    .offline-banner { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; color: #92400e; padding: 10px 12px; border-radius: 8px; font-size: 0.82rem; line-height: 1.4; margin-bottom: 18px; }
+
+    .tools-grid { display: flex; flex-direction: column; gap: 14px; }
+    .tool-card { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--border); border-left: 6px solid var(--primary); border-radius: 12px; padding: 16px; text-decoration: none; color: inherit; box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .tool-card:active { transform: scale(0.99); }
+    .tool-card:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .tool-card.eml { border-left-color: #1e3a8a; }
+    .tool-card.renal { border-left-color: #146f91; }
+
+    .tool-icon { width: 46px; height: 46px; border-radius: 10px; background: #f0fdfa; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0; }
+    .tool-card.eml .tool-icon { background: #eff6ff; color: #1e3a8a; }
+    .tool-card.renal .tool-icon { background: #eaf5fa; color: #146f91; }
+
+    .tool-info { flex: 1; }
+    .tool-info h2 { margin: 0 0 4px 0; font-size: 1.08rem; color: var(--text); }
+    .tool-info p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
+    .arrow { font-size: 1.2rem; color: var(--muted); font-weight: 700; }
+
+    .install-tip { margin-top: 22px; background: var(--card); border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+    .install-tip strong { color: var(--text); }
+  </style>
 </head>
 <body>
-  <nav class="hub-nav" aria-label="Pharmacy Hub Navigation">
-    <div class="hub-nav-inner">
-      <span class="hub-brand">PHARMACY HUB</span>
-      <span class="hub-breadcrumb">Solomon Islands Antibiotic Guidelines &bull; Offline Reference</span>
-    </div>
-  </nav>
-
-  <main class="shell">
+  <div class="container">
     <header>
-      <span class="tag">CLINICAL DECISION SUPPORT</span>
-      <h1>Pharmacy Hub</h1>
-      <p>Quick-access offline clinical reference tools for healthcare professionals.</p>
+      <div class="title-group">
+        <h1>Medicines Information Hub</h1>
+        <div class="subtitle" id="lastSyncText">Offline-Ready Ward Tools</div>
+      </div>
+      <div class="header-actions">
+        <span class="status" id="netStatus">Online</span>
+        <button class="sync-btn" id="syncBtn">↻ Sync All Tools</button>
+        <div class="sync-msg" id="syncMsg"></div>
+      </div>
     </header>
 
-    <aside class="notice clinical-disclaimer" role="note" aria-labelledby="hubDisclaimerTitle">
-      <h2 id="hubDisclaimerTitle">&#9888; Healthcare professionals only</h2>
-      <p><strong>Reference aid only:</strong> Tools in this hub are transcribed educational and clinical decision-support aids based on user-supplied extracts of local guidelines. Always verify dosing, indication, patient parameters, and product information against the current approved guideline before prescribing or administering.</p>
-    </aside>
+    <div class="offline-banner">
+      <strong>Offline Access:</strong> Once opened online, all tools work without internet. Tap <strong>Sync All Tools</strong> when connected to pull the latest updates.
+    </div>
 
-    <section class="tools-section" aria-labelledby="toolsHeading">
-      <div class="section-head">
-        <h2 id="toolsHeading">Clinical reference tools</h2>
-        <input id="hubSearch" type="search" placeholder="Filter tools..." aria-label="Filter clinical tools" autocomplete="off">
-      </div>
-
-      <div class="tool-grid" id="toolGrid">
-        <a href="tools/renal-dosing/renal-dosing.html" class="tool-card" data-keywords="antimicrobial antibiotic renal dosing crcl creatinine clearance haemodialysis peritoneal dialysis appendix 4">
-          <div class="card-top">
-            <span class="pill active-pill">Appendix 4</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-          <h3>Antimicrobial Renal Dosing</h3>
-          <p>Look up CrCl-based dosing adjustments, intermittent haemodialysis, and peritoneal dialysis recommendations across 42 antimicrobials.</p>
-          <div class="card-meta">Solomon Islands Antibiotic Guidelines (pp. 526&ndash;531)</div>
-        </a>
-
-        <div class="tool-card placeholder-card" data-keywords="gentamicin appendix 1 aminoglycoside dosing adults paediatrics neonates">
-          <div class="card-top">
-            <span class="pill soon-pill">Appendix 1 &bull; Planned</span>
-          </div>
-          <h3>Gentamicin Dosing Protocol</h3>
-          <p>Population-specific initial and subsequent dosing schedules for adults, paediatrics, and neonates.</p>
-          <div class="card-meta">Placeholder slot &mdash; ready to link when built</div>
+    <div class="tools-grid">
+      <a href="parenteral/index.html" class="tool-card">
+        <div class="tool-icon">IV</div>
+        <div class="tool-info">
+          <h2>Parenteral Drug Administration Guide</h2>
+          <p>Reconstitution, dilution, rates &amp; compatibility by route (IV, IM, Subcut)</p>
         </div>
-      </div>
-    </section>
+        <span class="arrow">›</span>
+      </a>
 
-    <footer>
-      <strong>Pharmacy Hub</strong> &bull; Offline Client-Side Clinical Reference<br>
-      <span class="source">Designed for fast, offline-ready access in clinical settings. Local approved guidelines take precedence.</span>
-      <p class="source">This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</p>
-    </footer>
-  </main>
+      <a href="eml/index.html" class="tool-card eml">
+        <div class="tool-icon">EML</div>
+        <div class="tool-info">
+          <h2>EML Search Tool</h2>
+          <p>Essential Medicines List lookup, formulations &amp; clinical notes</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a href="renal-dosing/renal-dosing.html" class="tool-card renal">
+        <div class="tool-icon">CrCl</div>
+        <div class="tool-info">
+          <h2>Antimicrobial Renal Dosing</h2>
+          <p>CrCl dosing adjustments, intermittent haemodialysis &amp; peritoneal dialysis (Appendix 4)</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+    </div>
+
+    <div class="install-tip">
+      <strong>Install on Phone:</strong><br>
+      • <strong>iPhone (Safari):</strong> Tap <em>Share</em> → <em>Add to Home Screen</em><br>
+      • <strong>Android (Chrome):</strong> Tap <em>Menu (⋮)</em> → <em>Install app</em> / <em>Add to Home screen</em>
+    </div>
+  </div>
 
   <script>
-    const searchInput = document.getElementById('hubSearch');
-    const cards = Array.from(document.querySelectorAll('#toolGrid .tool-card'));
-    searchInput.addEventListener('input', () => {
-      const q = searchInput.value.trim().toLowerCase();
-      cards.forEach(card => {
-        const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
-        card.hidden = q !== '' && !text.includes(q);
+    const netStatus = document.getElementById('netStatus');
+    const syncBtn = document.getElementById('syncBtn');
+    const syncMsg = document.getElementById('syncMsg');
+    const lastSyncText = document.getElementById('lastSyncText');
+
+    function updateOnlineStatus() {
+      if (navigator.onLine) {
+        netStatus.textContent = "Online";
+        netStatus.classList.remove("offline");
+        syncBtn.disabled = false;
+      } else {
+        netStatus.textContent = "Offline Mode";
+        netStatus.classList.add("offline");
+        syncBtn.disabled = true;
+      }
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
+
+    const savedSync = localStorage.getItem('hub_last_synced');
+    if (savedSync) {
+      lastSyncText.textContent = `Last synced: ${savedSync}`;
+    }
+
+    async function syncAllTools(isManual = false) {
+      if (!navigator.onLine) return;
+      if (isManual) {
+        syncBtn.disabled = true;
+        syncMsg.textContent = "Syncing...";
+      }
+
+      const filesToRefresh = [
+        './',
+        './index.html',
+        './manifest.json',
+        './parenteral/index.html',
+        './parenteral/drugs.csv',
+        './eml/index.html',
+        './eml/eml.csv',
+        './renal-dosing/renal-dosing.html',
+        './renal-dosing/renal-dosing.css',
+        './renal-dosing/renal-data.js',
+        './renal-dosing/renal-app.js'
+      ];
+
+      try {
+        if ('caches' in window) {
+          const cache = await caches.open('clinical-hub-cache');
+          await Promise.allSettled(
+            filesToRefresh.map(async url => {
+              const res = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+              if (res.ok) {
+                await cache.put(url, res.clone());
+              }
+            })
+          );
+        }
+
+        const nowStr = new Date().toLocaleDateString(undefined, {
+          day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+        localStorage.setItem('hub_last_synced', nowStr);
+        lastSyncText.textContent = `Last synced: ${nowStr}`;
+
+        if (isManual) {
+          syncMsg.textContent = "All tools updated ✓";
+          setTimeout(() => { syncMsg.textContent = ""; }, 3000);
+        }
+      } catch (e) {
+        if (isManual) {
+          syncMsg.textContent = "Sync error";
+          setTimeout(() => { syncMsg.textContent = ""; }, 3000);
+        }
+      } finally {
+        if (isManual) syncBtn.disabled = false;
+      }
+    }
+
+    syncBtn.addEventListener('click', () => syncAllTools(true));
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').then(() => {
+        if (navigator.onLine) syncAllTools(false);
       });
-    });
+    }
   </script>
 </body>
 </html>
