@@ -2,21 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="manifest.json" />
   <title>Medicines Information Hub</title>
   <style>
     :root {
       --bg: #f4f7f9; --card: #ffffff; --text: #1e293b; --muted: #64748b;
       --primary: #0f766e; --primary-dark: #115e59; --border: #cbd5e1;
+      --banner-bg: #fffbeb; --banner-border: #fde68a; --banner-text: #92400e;
+      --tip-border: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
+        --primary: #14b8a6; --primary-dark: #2dd4bf; --border: #334155;
+        --banner-bg: #451a03; --banner-border: #78350f; --banner-text: #fde68a;
+        --tip-border: #334155;
+      }
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); margin: 0; padding: 16px; }
-    .container { max-width: 640px; margin: 0 auto; }
+    .container { max-width: 1120px; width: 100%; margin: 0 auto; }
 
     header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
-    .title-group h1 { font-size: 1.35rem; margin: 0; color: var(--primary); line-height: 1.25; }
+    .title-group h1 { font-size: clamp(1.35rem, 2.5vw, 1.65rem); margin: 0; color: var(--primary); line-height: 1.25; }
     .subtitle { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
 
     .header-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
@@ -28,16 +40,16 @@
     .sync-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .sync-msg { font-size: 0.75rem; color: var(--primary); font-weight: 600; min-height: 1em; text-align: right; }
 
-    .offline-banner { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; color: #92400e; padding: 10px 12px; border-radius: 8px; font-size: 0.82rem; line-height: 1.4; margin-bottom: 18px; }
+    .offline-banner { background: var(--banner-bg); border: 1px solid var(--banner-border); border-left: 4px solid #f59e0b; color: var(--banner-text); padding: 10px 12px; border-radius: 8px; font-size: 0.84rem; line-height: 1.4; margin-bottom: 18px; }
 
-    .tools-grid { display: flex; flex-direction: column; gap: 14px; }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
     .tool-card { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--border); border-left: 6px solid var(--primary); border-radius: 12px; padding: 16px; text-decoration: none; color: inherit; box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: transform 0.12s ease, box-shadow 0.12s ease; }
     .tool-card:active { transform: scale(0.99); }
     .tool-card:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
     .tool-card.eml { border-left-color: #1e3a8a; }
     .tool-card.renal { border-left-color: #146f91; }
 
-    .tool-icon { width: 46px; height: 46px; border-radius: 10px; background: #f0fdfa; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0; }
+    .tool-icon { width: 46px; height: 46px; border-radius: 10px; background: #f0fdfa; color: #0f766e; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0; }
     .tool-card.eml .tool-icon { background: #eff6ff; color: #1e3a8a; }
     .tool-card.renal .tool-icon { background: #eaf5fa; color: #146f91; }
 
@@ -46,7 +58,7 @@
     .tool-info p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
     .arrow { font-size: 1.2rem; color: var(--muted); font-weight: 700; }
 
-    .install-tip { margin-top: 22px; background: var(--card); border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+    .install-tip { margin-top: 22px; background: var(--card); border: 1px solid var(--tip-border); border-radius: 10px; padding: 12px 14px; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
     .install-tip strong { color: var(--text); }
   </style>
 </head>
@@ -98,9 +110,10 @@
     </div>
 
     <div class="install-tip">
-      <strong>Install on Phone:</strong><br>
-      • <strong>iPhone (Safari):</strong> Tap <em>Share</em> → <em>Add to Home Screen</em><br>
-      • <strong>Android (Chrome):</strong> Tap <em>Menu (⋮)</em> → <em>Install app</em> / <em>Add to Home screen</em>
+      <strong>Install as App on Any Device:</strong><br>
+      • <strong>iPhone / iPad (Safari):</strong> Tap <em>Share</em> → <em>Add to Home Screen</em><br>
+      • <strong>Android (Chrome / Samsung):</strong> Tap <em>Menu (⋮ / ≡)</em> → <em>Install app</em> / <em>Add to Home screen</em><br>
+      • <strong>Desktop (Chrome / Edge):</strong> Click the <em>Install icon</em> in the address bar
     </div>
   </div>
 
@@ -147,8 +160,8 @@
         './eml/eml.csv',
         './renal-dosing/renal-dosing.html',
         './renal-dosing/renal-dosing.css',
-        './renal-dosing/renal-data.js',
-        './renal-dosing/renal-app.js'
+        './renal-dosing/renal-app.js',
+        './renal-dosing/renal-dosing.csv'
       ];
 
       try {
