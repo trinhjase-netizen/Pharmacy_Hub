@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Antimicrobial Renal Dosing | Pharmacy Hub</title>
+  <link rel="stylesheet" href="renal-dosing.css">
+</head>
+<body>
+  <nav class="hub-nav" aria-label="Pharmacy Hub Navigation">
+    <div class="hub-nav-inner">
+      <a href="../../index.html" class="hub-back-link">
+        <span aria-hidden="true">&larr;</span> Back to Pharmacy Hub
+      </a>
+      <span class="hub-breadcrumb">Clinical Reference &bull; Appendix 4</span>
+    </div>
+  </nav>
+
+  <main class="shell" id="renalApp">
+    <header>
+      <span class="tag">PHARMACY HUB &bull; CLINICAL REFERENCE</span>
+      <h1>Antimicrobial renal dosing</h1>
+      <p>Find a medicine, enter creatinine clearance, or check haemodialysis and peritoneal dialysis advice.</p>
+    </header>
+
+    <aside class="notice clinical-disclaimer" role="note" aria-labelledby="clinicalDisclaimerTitle">
+      <h2 id="clinicalDisclaimerTitle">&#9888; Clinical disclaimer: healthcare professionals only</h2>
+      <p><strong>Clinical decision support only.</strong> This calculator is an educational/reference aid based on a user-supplied extract of the Solomon Islands Antibiotic Guidelines (Appendix 4). It is <strong>not a prescription, a substitute for professional clinical judgement, or a replacement for the current approved local guideline and product information.</strong></p>
+      <p><strong>Before prescribing or administering:</strong> independently confirm the medicine, indication, standard dose, route and formulation; review the patient's age, weight, allergies, kidney function and its stability, dialysis modality and timing, other medicines, contraindications, and required treatment and toxicity monitoring. Seek a pharmacist or specialist where the recommendation is unclear or the patient is clinically complex.</p>
+      <p><strong>Important limitations:</strong> percentage recommendations refer to the indication-appropriate usual dose, which this tool does not calculate. CrCl in mL/min must not be substituted with indexed eGFR in mL/min/1.73 m&sup2; without appropriate clinical assessment. This tool does not cover continuous renal replacement therapy (CRRT). Numerical boundaries, dialysis details and drug-specific exceptions should be checked against the original guideline.</p>
+      <p><strong>Validation status:</strong> the clinical dosing content and calculator have not been independently validated for patient care. Do not rely on this tool alone to make or authorise treatment decisions.</p>
+    </aside>
+
+    <section class="interpretation-box" aria-labelledby="interpretationTitle">
+      <h2 id="interpretationTitle">How to interpret renal dosing adjustments</h2>
+      <p>Dosing in patients with kidney impairment is complex, this table is intended as a guide only. &lsquo;Normal&rsquo; indicates that the standard dosage regimen for the specific indication in these guidelines should be used. For multiple-daily doses, percentage dosage adjustments are calculated using the intermittent dose rather than the total daily dose (e.g. if standard dosing for drug X is 500 mg, 6-hourly, then: 50% at normal dosing interval = 250 mg, 6-hourly; 100% 12-hourly = 500 mg, 12-hourly).</p>
+    </section>
+
+    <div class="layout">
+      <section class="card" aria-labelledby="inputsTitle">
+        <h2 id="inputsTitle">Patient and medicine</h2>
+        <label for="lookup">Search medicines</label>
+        <input id="lookup" type="search" placeholder="e.g. meropenem, aciclovir" autocomplete="off">
+
+        <label for="drug">Antimicrobial</label>
+        <select id="drug"></select>
+        <div class="count" id="count"></div>
+
+        <label for="modality">Kidney replacement therapy</label>
+        <select id="modality">
+          <option value="crcl">Not on dialysis &mdash; use CrCl</option>
+          <option value="hd">Intermittent haemodialysis</option>
+          <option value="pd">Peritoneal dialysis</option>
+        </select>
+
+        <div id="crclWrap">
+          <label for="crcl">Creatinine clearance (CrCl)</label>
+          <input id="crcl" inputmode="decimal" type="number" min="0" max="300" step="any" placeholder="Enter mL/min">
+          <p class="help">Use a clinically appropriate CrCl estimate. Enter a value from 0 to 300 mL/min.</p>
+        </div>
+
+        <p class="help">&ldquo;100%&rdquo; means 100% of the appropriate standard regimen, not a fixed milligram dose.</p>
+      </section>
+
+      <section class="card" aria-labelledby="resultTitle">
+        <div class="resultTop">
+          <span class="kicker" id="resultTitle">Dosing recommendation</span>
+          <span class="badge" id="modeBadge">CrCl-based</span>
+        </div>
+        <h2 id="drugTitle">Select an antimicrobial</h2>
+        <div class="output" aria-live="polite">
+          <div id="bandName">Ready</div>
+          <div id="recommendation">Choose a medicine and enter CrCl.</div>
+        </div>
+        <div id="extras"></div>
+
+        <h3>Full CrCl reference</h3>
+        <div class="bands" id="bands"></div>
+
+        <h3>Dialysis reference</h3>
+        <div id="dialysisInfo" class="dialysis"></div>
+
+        <div id="notes"></div>
+      </section>
+    </div>
+
+    <footer>
+      <strong>Source:</strong> User-supplied extract, Appendix 4: Kidney impairment and antimicrobial dosing, pp. 526&ndash;531, Solomon Islands Antibiotic Guidelines. Transcribed as an offline, client-side reference. Local guideline wording and ranges take precedence at numerical boundaries. <br>
+      <span class="source">This calculator deliberately does not invent a standard dose, resolve ambiguous source entries or interpret CRRT. Check original medicine monograph for product-specific instructions.</span>
+      <p class="source">This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</p>
+    </footer>
+  </main>
+
+  <script src="renal-data.js"></script>
+  <script src="renal-app.js"></script>
+</body>
+</html>
