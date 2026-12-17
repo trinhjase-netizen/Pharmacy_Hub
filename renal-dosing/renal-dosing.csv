@@ -1,3 +1,4 @@
+version,v1.0 • Appendix 4 (SI Antibiotic Guidelines),,,,,,,,
 name,band_label,recommendation,min_crcl,max_crcl,inclusive_max,hd,pd,note,simple
 Aciclovir IV,>50,Normal,50,,FALSE,As CrCl <10; give after dialysis,As CrCl <10,,
 Aciclovir IV,25–50,100% every 12 hours,25,50,TRUE,,,,
