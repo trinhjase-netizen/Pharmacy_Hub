@@ -6,6 +6,11 @@ const PRECACHE_ASSETS = [
   './parenteral/index.html',
   './parenteral/drugs.csv',
   './eml/index.html'
+  './eml/eml.csv',
+  './renal-dosing/renal-dosing.html',
+  './renal-dosing/renal-dosing.css',
+  './renal-dosing/renal-data.js',
+  './renal-dosing/renal-app.js'
 ];
 
 self.addEventListener('install', event => {
