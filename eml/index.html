@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <link rel="manifest" href="../manifest.json" />
+  <title>Essential Medicines List</title>
+  <style>
+    :root {
+      --bg: #f4f7f9; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+      --primary: #1e3a8a; --primary-light: #eff6ff; --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 12px; }
+    .container { max-width: 680px; margin: 0 auto; }
+
+    .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .back-btn { display: inline-flex; align-items: center; gap: 4px; background: var(--card); border: 1px solid var(--border); color: var(--primary); font-size: 0.82rem; font-weight: 700; padding: 5px 11px; border-radius: 8px; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .back-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .title-group h1 { font-size: 1.25rem; margin: 0; color: var(--primary); line-height: 1.25; }
+    .version-text { font-size: 0.78rem; color: var(--muted); margin-top: 3px; font-weight: 600; }
+
+    .header-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .status { font-size: 0.72rem; padding: 3px 9px; border-radius: 12px; font-weight: 600; background: #dbeafe; color: #1e40af; }
+    .status.offline { background: #fef3c7; color: #92400e; }
+
+    .sync-btn { display: inline-flex; align-items: center; gap: 5px; background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 8px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .sync-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .sync-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .sync-msg { font-size: 0.75rem; color: var(--primary); font-weight: 600; min-height: 1em; text-align: right; }
+
+    .offline-banner { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; color: #92400e; padding: 9px 12px; border-radius: 8px; font-size: 0.82rem; line-height: 1.4; margin-bottom: 12px; }
+
+    .search-box { position: sticky; top: 8px; z-index: 10; background: var(--card); padding: 12px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 16px; }
+    .search-row { display: flex; gap: 8px; align-items: center; }
+    .input-wrap { position: relative; display: flex; align-items: center; flex: 1; }
+    input[type="text"] { width: 100%; padding: 11px 36px 11px 12px; font-size: 16px; border: 2px solid var(--border); border-radius: 8px; outline: none; }
+    input[type="text"]:focus { border-color: var(--primary); }
+    .clear-btn { position: absolute; right: 10px; background: #e2e8f0; border: none; border-radius: 50%; width: 24px; height: 24px; font-weight: bold; color: #475569; cursor: pointer; display: none; }
+
+    .show-all-btn { padding: 11px 13px; border: 2px solid var(--primary); background: var(--primary-light); color: var(--primary); border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; white-space: nowrap; }
+    .show-all-btn.active { background: var(--primary); color: #fff; }
+
+    .filter-row { display: flex; gap: 8px; margin-top: 10px; }
+    select { flex: 1; padding: 9px 10px; border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; font-weight: 600; font-size: 0.85rem; color: var(--text); outline: none; }
+    select:focus { border-color: var(--primary); }
+
+    .az-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
+    .az-btn { width: 28px; height: 28px; border: 1px solid var(--border); background: #f8fafc; color: var(--primary); font-weight: 700; font-size: 0.78rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .az-btn:hover:not(:disabled) { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .az-btn:disabled { opacity: 0.3; color: var(--muted); cursor: default; }
+
+    .results-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; font-weight: 600; padding: 0 2px; }
+
+    .drug-card { background: var(--card); border-radius: 10px; padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 5px solid var(--primary); scroll-margin-top: 185px; }
+    .drug-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 10px; }
+    .generic-name { font-size: 1.15rem; font-weight: 700; text-transform: capitalize; color: var(--text); }
+    .brand-names { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+    .class-badge { display: inline-block; background: #e0e7ff; color: #1e3a8a; font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; text-transform: capitalize; flex-shrink: 0; }
+
+    .form-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+    .form-item:last-child { margin-bottom: 0; }
+    .form-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .form-text { font-weight: 700; font-size: 0.94rem; color: var(--text); }
+
+    .level-badge { font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 5px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .level-C { background: #dcfce7; color: #166534; }
+    .level-A { background: #fef9c3; color: #854d0e; }
+    .level-H { background: #dbeafe; color: #1e40af; }
+    .level-S { background: #fce7f3; color: #9d174d; }
+    .level-N { background: #fee2e2; color: #991b1b; }
+    .level-default { background: #e2e8f0; color: #334155; }
+
+    .note-box { margin-top: 8px; padding: 7px 10px; background: #fef9c3; border-left: 3px solid #eab308; font-size: 0.85rem; border-radius: 0 4px 4px 0; color: #713f12; }
+    .empty { text-align: center; color: var(--muted); padding: 24px 16px; font-size: 0.95rem; }
+    .diag-box { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 14px; border-radius: 8px; font-size: 0.88rem; text-align: left; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../index.html" class="back-btn">← Hub Menu</a>
+      <span class="status" id="netStatus">Online</span>
+    </div>
+
+    <header>
+      <div class="title-group">
+        <h1>Essential Medicines List</h1>
+        <div class="version-text" id="versionLabel">Initializing...</div>
+      </div>
+      <div class="header-actions">
+        <button class="sync-btn" id="syncBtn" title="Fetch latest EML from server">↻ Sync / Update</button>
+        <div class="sync-msg" id="syncMsg"></div>
+      </div>
+    </header>
+
+    <div class="offline-banner">
+      <strong>Offline Reference Notice:</strong> This offline copy may not reflect the latest formulary updates. Please connect to the internet and tap <strong>Sync / Update</strong> regularly to load the most current medicines list, and always verify critical prescribing decisions against official clinical guidelines.
+    </div>
+
+    <div class="search-box" id="searchBox">
+      <div class="search-row">
+        <div class="input-wrap">
+          <input type="text" id="searchInput" placeholder="Search generic, brand, or class..." autocomplete="off" />
+          <button class="clear-btn" id="clearBtn" aria-label="Clear search">×</button>
+        </div>
+        <button class="show-all-btn" id="showAllBtn">Show All</button>
+      </div>
+      <div class="filter-row">
+        <select id="classFilter" aria-label="Therapeutic Class">
+          <option value="">All Therapeutic Classes</option>
+        </select>
+        <select id="levelFilter" aria-label="Facility Level">
+          <option value="">All Levels</option>
+          <option value="C">Level C (Clinic)</option>
+          <option value="A">Level A (Area Health)</option>
+          <option value="H">Level H (Hospital)</option>
+          <option value="S">Level S (Specialist)</option>
+          <option value="N">Level N (National)</option>
+        </select>
+      </div>
+      <div class="az-bar" id="azBar" style="display: none;"></div>
+    </div>
+
+    <div id="results"><div class="empty">Loading Essential Medicines List...</div></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_CSV = "eml_guide_csv_v1";
+    const STORAGE_KEY_SYNCED = "eml_guide_synced_v1";
+    const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+    const LEVEL_LABELS = {
+      "C": "Level C",
+      "A": "Level A",
+      "H": "Level H",
+      "S": "Level S",
+      "N": "Level N"
+    };
+
+    let EML_DB = [];
+    let csvVersion = "";
+    let selectedClass = "";
+    let selectedLevel = "";
+    let showAllMode = false;
+    let loadErrorHtml = "";
+
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const showAllBtn = document.getElementById('showAllBtn');
+    const classFilter = document.getElementById('classFilter');
+    const levelFilter = document.getElementById('levelFilter');
+    const azBar = document.getElementById('azBar');
+    const resultsDiv = document.getElementById('results');
+    const netStatus = document.getElementById('netStatus');
+    const syncBtn = document.getElementById('syncBtn');
+    const syncMsg = document.getElementById('syncMsg');
+    const versionLabel = document.getElementById('versionLabel');
+
+    function updateVersionDisplay() {
+      const lastSynced = localStorage.getItem(STORAGE_KEY_SYNCED);
+      const parts = [];
+      if (csvVersion) parts.push(csvVersion);
+      if (lastSynced) parts.push(`Synced: ${lastSynced}`);
+      versionLabel.textContent = parts.length ? parts.join(' • ') : 'EML v1.0';
+    }
+
+    function parseCSVToEML(text) {
+      text = text.replace(/^\uFEFF/, '');
+      const lines = text.split(/\r?\n/);
+      const sampleLine = lines.find(l => l.toLowerCase().includes('generic')) || lines[0] || '';
+      const delimiter = (sampleLine.match(/;/g) || []).length > (sampleLine.match(/,/g) || []).length ? ';' : ',';
+
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i], next = text[i + 1];
+        if (char === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (char === '"') { inQuotes = !inQuotes; }
+        else if (char === delimiter && !inQuotes) { row.push(cell.trim()); cell = ''; }
+        else if ((char === '\n' || (char === '\r' && next === '\n')) && !inQuotes) {
+          if (char === '\r') i++;
+          row.push(cell.trim());
+          if (row.some(c => c !== '')) rows.push(row);
+          row = []; cell = '';
+        } else { cell += char; }
+      }
+      if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
+
+      if (rows.length < 2) {
+        loadErrorHtml = `<div class="diag-box"><strong>CSV File Empty:</strong> <code>eml.csv</code> was found, but it has fewer than 2 rows.</div>`;
+        return [];
+      }
+
+      const headerRowIndex = rows.findIndex(r => r.some(c => c.toLowerCase().trim() === 'generic'));
+      if (headerRowIndex === -1) {
+        loadErrorHtml = `<div class="diag-box"><strong>Header Error:</strong> Could not find a <code>generic</code> column in <code>eml.csv</code>.</div>`;
+        return [];
+      }
+
+      const headers = rows[headerRowIndex].map(h => h.toLowerCase().trim());
+      const dataRows = rows.slice(headerRowIndex + 1);
+      const medMap = new Map();
+      let extractedVersion = "";
+
+      dataRows.forEach(cols => {
+        const entry = Object.fromEntries(headers.map((h, i) => [h, cols[i] || '']));
+        const generic = (entry['generic'] || '').trim();
+
+        if (!extractedVersion && entry['version'] && entry['version'].trim()) {
+          extractedVersion = entry['version'].trim();
+        }
+
+        if (!generic) return;
+
+        const key = generic.toLowerCase();
+        if (!medMap.has(key)) {
+          medMap.set(key, {
+            generic: generic,
+            brands: new Set(),
+            drugClass: (entry['class'] || '').trim(),
+            items: []
+          });
+        }
+
+        const record = medMap.get(key);
+        if (entry['brands']) {
+          entry['brands'].split(',').map(b => b.trim()).filter(Boolean).forEach(b => record.brands.add(b));
+        }
+        if (!record.drugClass && entry['class']) {
+          record.drugClass = entry['class'].trim();
+        }
+
+        record.items.push({
+          form: (entry['form'] || '').trim(),
+          level: (entry['level'] || '').toUpperCase().trim(),
+          notes: (entry['notes'] || '').trim(),
+          brands: (entry['brands'] || '').trim()
+        });
+      });
+
+      csvVersion = extractedVersion;
+
+      const list = Array.from(medMap.values())
+        .map(m => ({ ...m, brands: Array.from(m.brands) }))
+        .sort((a, b) => a.generic.localeCompare(b.generic));
+
+      populateClassDropdown(list);
+      loadErrorHtml = list.length ? "" : `<div class="diag-box"><strong>No Medicines Found:</strong> No rows found under <code>generic</code>.</div>`;
+      return list;
+    }
+
+    function populateClassDropdown(list) {
+      const classes = Array.from(new Set(list.map(m => m.drugClass).filter(Boolean)))
+        .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+
+      const currentVal = classFilter.value;
+      classFilter.innerHTML = `<option value="">All Therapeutic Classes</option>` +
+        classes.map(c => `<option value="${c.toLowerCase()}">${c.charAt(0).toUpperCase() + c.slice(1)}</option>`).join('');
+      if (currentVal) classFilter.value = currentVal;
+    }
+
+    async function fetchFreshCSV() {
+      const candidates = ['eml.csv', 'EML.csv', 'EML.CSV'];
+      for (const filename of candidates) {
+        try {
+          const res = await fetch(filename + '?t=' + Date.now(), { cache: 'no-store' });
+          if (res.ok) return await res.text();
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    async function loadDatabase(isManualSync = false) {
+      if (isManualSync) {
+        syncBtn.disabled = true;
+        syncMsg.textContent = "Updating...";
+      }
+
+      if (navigator.onLine) {
+        const freshText = await fetchFreshCSV();
+        if (freshText) {
+          const parsed = parseCSVToEML(freshText);
+          if (parsed.length > 0) {
+            EML_DB = parsed;
+            localStorage.setItem(STORAGE_KEY_CSV, freshText);
+            const nowStr = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            localStorage.setItem(STORAGE_KEY_SYNCED, nowStr);
+            updateVersionDisplay();
+
+            if (isManualSync) {
+              syncMsg.textContent = "Updated ✓";
+              setTimeout(() => { syncMsg.textContent = ""; }, 3000);
+              syncBtn.disabled = false;
+            }
+            render();
+            return;
+          }
+        }
+      }
+
+      const cachedCSV = localStorage.getItem(STORAGE_KEY_CSV);
+      if (cachedCSV) {
+        EML_DB = parseCSVToEML(cachedCSV);
+        updateVersionDisplay();
+        if (isManualSync) {
+          syncMsg.textContent = navigator.onLine ? "Sync failed" : "You are offline";
+          setTimeout(() => { syncMsg.textContent = ""; }, 3000);
+          syncBtn.disabled = false;
+        }
+        render();
+        return;
+      }
+
+      if (!loadErrorHtml) {
+        loadErrorHtml = `<div class="diag-box"><strong>Unable to Load EML:</strong> Could not reach <code>eml.csv</code> inside the <code>eml/</code> folder and no offline copy is saved yet. Connect to the internet once and tap <strong>Sync / Update</strong>.</div>`;
+      }
+      updateVersionDisplay();
+      if (isManualSync) {
+        syncMsg.textContent = "Failed";
+        syncBtn.disabled = false;
+      }
+      render();
+    }
+
+    updateVersionDisplay();
+    loadDatabase(false);
+
+    syncBtn.addEventListener('click', () => {
+      if (!navigator.onLine) {
+        syncMsg.textContent = "Connect to internet first";
+        setTimeout(() => { syncMsg.textContent = ""; }, 3000);
+        return;
+      }
+      loadDatabase(true);
+    });
+
+    function updateOnlineStatus() {
+      if (navigator.onLine) {
+        netStatus.textContent = "Online";
+        netStatus.classList.remove("offline");
+        syncBtn.disabled = false;
+      } else {
+        netStatus.textContent = "Offline Mode";
+        netStatus.classList.add("offline");
+        syncBtn.disabled = true;
+      }
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
+
+    classFilter.addEventListener('change', () => {
+      selectedClass = classFilter.value;
+      render();
+    });
+
+    levelFilter.addEventListener('change', () => {
+      selectedLevel = levelFilter.value;
+      render();
+    });
+
+    showAllBtn.addEventListener('click', () => {
+      showAllMode = !showAllMode;
+      showAllBtn.classList.toggle('active', showAllMode);
+      showAllBtn.textContent = showAllMode ? "Hide All" : "Show All";
+      if (showAllMode) {
+        searchInput.value = '';
+        clearBtn.style.display = 'none';
+      }
+      render();
+    });
+
+    searchInput.addEventListener('input', () => {
+      clearBtn.style.display = searchInput.value ? 'block' : 'none';
+      if (searchInput.value.trim() && showAllMode) {
+        showAllMode = false;
+        showAllBtn.classList.remove('active');
+        showAllBtn.textContent = "Show All";
+      }
+      render();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearBtn.style.display = 'none';
+      searchInput.focus();
+      render();
+    });
+
+    azBar.addEventListener('click', e => {
+      if (!e.target.classList.contains('az-btn') || e.target.disabled) return;
+      const letter = e.target.dataset.letter;
+      const target = document.getElementById('letter-' + letter);
+      if (target) {
+        const headerOffset = document.getElementById('searchBox').offsetHeight + 20;
+        const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+        window.scrollTo({ top: elementPosition - headerOffset, behavior: 'smooth' });
+      }
+    });
+
+    function renderAZBar(availableLetters) {
+      if (!showAllMode || searchInput.value.trim()) {
+        azBar.style.display = 'none';
+        return;
+      }
+      azBar.style.display = 'flex';
+      azBar.innerHTML = ALPHABET.map(letter => {
+        const hasDrugs = availableLetters.has(letter);
+        return `<button class="az-btn" data-letter="${letter}" ${hasDrugs ? '' : 'disabled'}>${letter}</button>`;
+      }).join('');
+    }
+
+    function editDistance(a, b) {
+      const m = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 0; j <= b.length; j++) m[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          m[i][j] = a[i - 1] === b[j - 1]
+            ? m[i - 1][j - 1]
+            : Math.min(m[i - 1][j - 1] + 1, m[i][j - 1] + 1, m[i - 1][j] + 1);
+        }
+      }
+      return m[a.length][b.length];
+    }
+
+    function matchScore(med, query) {
+      const gen = med.generic.toLowerCase();
+      const cls = med.drugClass.toLowerCase();
+      const brands = med.brands.map(b => b.toLowerCase());
+
+      if (gen === query || brands.includes(query)) return 0;
+      if (gen.startsWith(query) || brands.some(b => b.startsWith(query))) return 1;
+      if (gen.includes(query) || brands.some(b => b.includes(query)) || cls.includes(query)) return 2;
+
+      if (query.length < 4) return null;
+      const words = [gen, ...brands].join(' ').split(/[\s\-/]+/);
+      const maxTypos = query.length >= 7 ? 2 : 1;
+      let bestDist = Infinity;
+
+      for (const word of words) {
+        const slice = word.slice(0, query.length + 1);
+        const dist = editDistance(query, slice);
+        if (dist <= maxTypos && dist < bestDist) bestDist = dist;
+      }
+      return bestDist <= maxTypos ? 10 + bestDist : null;
+    }
+
+    function render() {
+      if (loadErrorHtml) {
+        azBar.style.display = 'none';
+        resultsDiv.innerHTML = loadErrorHtml;
+        return;
+      }
+
+      const q = searchInput.value.trim().toLowerCase();
+      const hasActiveFilter = Boolean(q || showAllMode || selectedClass || selectedLevel);
+
+      if (!hasActiveFilter) {
+        azBar.style.display = 'none';
+        resultsDiv.innerHTML = `<div class="empty">Search by generic, brand, or class above, or tap <strong>Show All</strong> (${EML_DB.length} medicines loaded).</div>`;
+        return;
+      }
+
+      let matches = EML_DB
+        .filter(m => !selectedClass || m.drugClass.toLowerCase() === selectedClass)
+        .map(m => ({
+          med: m,
+          score: q ? matchScore(m, q) : 0
+        }))
+        .filter(entry => entry.score !== null)
+        .sort((a, b) => a.score - b.score || a.med.generic.localeCompare(b.med.generic))
+        .map(entry => ({
+          ...entry.med,
+          items: selectedLevel
+            ? entry.med.items.filter(it => it.level === selectedLevel)
+            : entry.med.items
+        }))
+        .filter(m => m.items.length > 0);
+
+      const availableLetters = new Set();
+      const seenFirstLetters = new Set();
+
+      matches.forEach(m => {
+        const firstChar = m.generic.trim().charAt(0).toUpperCase();
+        if (ALPHABET.includes(firstChar)) availableLetters.add(firstChar);
+      });
+
+      renderAZBar(availableLetters);
+
+      if (!matches.length) {
+        resultsDiv.innerHTML = `<div class="empty">No matching medicines found for the current search/filter.</div>`;
+        return;
+      }
+
+      const metaBanner = (showAllMode || selectedClass || selectedLevel) && !q
+        ? `<div class="results-meta">Showing ${matches.length} medicine${matches.length === 1 ? '' : 's'}</div>`
+        : '';
+
+      resultsDiv.innerHTML = metaBanner + matches.map(med => {
+        const firstChar = med.generic.trim().charAt(0).toUpperCase();
+        let anchorAttr = '';
+        if (showAllMode && !q && ALPHABET.includes(firstChar) && !seenFirstLetters.has(firstChar)) {
+          seenFirstLetters.add(firstChar);
+          anchorAttr = `id="letter-${firstChar}"`;
+        }
+
+        return `
+          <div class="drug-card" ${anchorAttr}>
+            <div class="drug-header">
+              <div>
+                <div class="generic-name">${med.generic}</div>
+                ${med.brands.length ? `<div class="brand-names">Brands: ${med.brands.join(', ')}</div>` : ''}
+              </div>
+              ${med.drugClass ? `<span class="class-badge">${med.drugClass}</span>` : ''}
+            </div>
+            ${med.items.map(it => {
+              const lvlClass = ['C', 'A', 'H', 'S', 'N'].includes(it.level) ? `level-${it.level}` : 'level-default';
+              const lvlText = LEVEL_LABELS[it.level] || (it.level ? `Level ${it.level}` : 'Unassigned');
+              return `
+                <div class="form-item">
+                  <div class="form-top">
+                    <span class="form-text">${it.form || 'Standard formulation'}</span>
+                    <span class="level-badge ${lvlClass}">${lvlText}</span>
+                  </div>
+                  ${it.notes ? `<div class="note-box"><strong>Note:</strong> ${it.notes}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('../sw.js');
+    }
+  </script>
+</body>
+</html>
