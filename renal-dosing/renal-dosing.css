@@ -7,6 +7,14 @@
   --primary-dark: #115e59;
   --primary-soft: #f0fdfa;
   --border: #cbd5e1;
+  --block-bg: #f8fafc;
+  --block-border: #e2e8f0;
+  --badge-bg: #ccfbf1;
+  --badge-text: #115e59;
+  --info-bg: #f0f9ff;
+  --info-border: #bae6fd;
+  --info-accent: #0284c7;
+  --info-text: #0c4a6e;
   --warn-bg: #fffbeb;
   --warn-border: #fde68a;
   --warn-accent: #f59e0b;
@@ -15,6 +23,35 @@
   --danger-border: #fecaca;
   --danger-accent: #dc2626;
   --danger-text: #991b1b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #14b8a6;
+    --primary-dark: #5eead4;
+    --primary-soft: rgba(20, 184, 166, 0.14);
+    --border: #334155;
+    --block-bg: #0f172a;
+    --block-border: #334155;
+    --badge-bg: rgba(20, 184, 166, 0.2);
+    --badge-text: #5eead4;
+    --info-bg: rgba(14, 165, 233, 0.12);
+    --info-border: rgba(56, 189, 248, 0.3);
+    --info-accent: #38bdf8;
+    --info-text: #bae6fd;
+    --warn-bg: rgba(245, 158, 11, 0.14);
+    --warn-border: rgba(251, 191, 36, 0.3);
+    --warn-accent: #fbbf24;
+    --warn-text: #fde68a;
+    --danger-bg: rgba(239, 68, 68, 0.14);
+    --danger-border: rgba(248, 113, 113, 0.3);
+    --danger-accent: #f87171;
+    --danger-text: #fecaca;
+  }
 }
 
 * {
@@ -68,13 +105,13 @@ body {
   padding: 3px 9px;
   border-radius: 12px;
   font-weight: 600;
-  background: #ccfbf1;
-  color: #115e59;
+  background: var(--badge-bg);
+  color: var(--badge-text);
 }
 
 .status.offline {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--warn-bg);
+  color: var(--warn-text);
 }
 
 header {
@@ -194,17 +231,17 @@ header {
 }
 
 .interpretation-box {
-  background: #f0f9ff;
-  border-color: #bae6fd;
-  border-left: 5px solid #0284c7;
-  color: #0c4a6e;
+  background: var(--info-bg);
+  border-color: var(--info-border);
+  border-left: 5px solid var(--info-accent);
+  color: var(--info-text);
 }
 
 .notice-body {
   padding: 0 14px 12px 14px;
   font-size: 0.82rem;
   line-height: 1.45;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-top: 1px solid var(--block-border);
   padding-top: 10px;
 }
 
@@ -266,7 +303,7 @@ select {
   border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text);
-  background: #ffffff;
+  background: var(--card);
   padding: 10px 12px;
   font-size: 0.95rem;
 }
@@ -291,7 +328,7 @@ input:focus,
 select:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
 }
 
 .count {
@@ -325,8 +362,8 @@ select:focus {
 .badge {
   font-weight: 700;
   font-size: 0.74rem;
-  color: var(--primary-dark);
-  background: #ccfbf1;
+  color: var(--badge-text);
+  background: var(--badge-bg);
   border-radius: 12px;
   padding: 3px 9px;
 }
@@ -377,11 +414,11 @@ h3 {
   display: grid;
   grid-template-columns: 84px 1fr;
   gap: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--block-border);
   padding: 8px 10px;
   border-radius: 8px;
   font-size: 0.85rem;
-  background: #f8fafc;
+  background: var(--block-bg);
 }
 
 .band.active {
@@ -400,8 +437,8 @@ h3 {
 
 .dialysis {
   padding: 10px 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--block-bg);
+  border: 1px solid var(--block-border);
   border-radius: 8px;
   font-size: 0.85rem;
   overflow-wrap: anywhere;
