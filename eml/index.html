@@ -7,6 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="../manifest.json" />
+  <link rel="icon" href="data:," />
   <title>Essential Medicines List | Medicines Information Hub</title>
   <style>
     :root {
@@ -159,9 +160,8 @@
     updateOnlineStatus();
 
     function parseCSV(text) {
-      text = text.replace(/^﻿/, "");
-      const firstLine = text.split(/?
-/)[0] || "";
+      text = text.replace(/^\uFEFF/, "");
+      const firstLine = text.split(/\r?\n/)[0] || "";
       const delim = (firstLine.match(/;/g) || []).length > (firstLine.match(/,/g) || []).length ? ";" : ",";
       const rows = [];
       let row = [], val = "", inQuotes = false;
@@ -170,14 +170,12 @@
         if (c === '"' && inQuotes && next === '"') { val += '"'; i++; }
         else if (c === '"') { inQuotes = !inQuotes; }
         else if (c === delim && !inQuotes) { row.push(val.trim()); val = ""; }
-        else if ((c === '
-' || (c === '' && next === '
-')) && !inQuotes) {
-          if (c === '') i++;
+        else if ((c === '\n' || (c === '\r' && next === '\n')) && !inQuotes) {
+          if (c === '\r') i++;
           row.push(val.trim());
           if (row.some(cell => cell !== "")) rows.push(row);
           row = []; val = "";
-        } else if (c !== '') { val += c; }
+        } else if (c !== '\r') { val += c; }
       }
       if (val !== "" || row.length > 0) {
         row.push(val.trim());
@@ -200,10 +198,8 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Extracts clean base medicine name for grouping formulations together while keeping brand hints
     function extractBaseName(medStr) {
       let base = medStr.trim();
-      // Remove trailing pack/volume details like "6x1", "10ml", "500ml", "20g", "100g", "200ml", "25ml", "5g", "2ml", "30ml", "2L", "5kg", "4g tube", "spray can 100ml", "box/100"
       base = base
         .replace(/\s+\d+x\d+$/i, "")
         .replace(/\s+(?:spray can|bottle|box\/|tube)\s*\d*\w*$/i, "")
@@ -215,7 +211,6 @@
         .replace(/\s+\d+\w*\/?\d*\w*$/i, "")
         .trim();
 
-      // Special case groupings for common multi-word entries
       if (/^warfarin/i.test(base)) return "Warfarin";
       if (/^artemether\/lumefantrine/i.test(base)) return "Artemether/Lumefantrine";
       if (/^benzathine penicillin/i.test(base)) return "Benzathine Penicillin";
@@ -291,7 +286,6 @@
         if (level) g.levels.add(level);
         if (rx) g.rxSet.add(rx);
 
-        // Build readable formulation string
         const parts = [rawMed];
         if (conc && conc !== "-") parts.push(conc);
         if (form && form !== "-") parts.push(`(${form})`);
