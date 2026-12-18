@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="../manifest.json" />
   <title>Essential Medicines List | Medicines Information Hub</title>
@@ -141,9 +142,8 @@
     updateOnlineStatus();
 
     function parseCSV(text) {
-      text = text.replace(/^﻿/, "");
-      const firstLine = text.split(/?
-/)[0] || "";
+      text = text.replace(/^\uFEFF/, "");
+      const firstLine = text.split(/\r?\n/)[0] || "";
       const delim = (firstLine.match(/;/g) || []).length > (firstLine.match(/,/g) || []).length ? ";" : ",";
       const rows = [];
       let row = [], val = "", inQuotes = false;
@@ -152,14 +152,12 @@
         if (c === '"' && inQuotes && next === '"') { val += '"'; i++; }
         else if (c === '"') { inQuotes = !inQuotes; }
         else if (c === delim && !inQuotes) { row.push(val.trim()); val = ""; }
-        else if ((c === '
-' || (c === '' && next === '
-')) && !inQuotes) {
-          if (c === '') i++;
+        else if ((c === '\n' || (c === '\r' && next === '\n')) && !inQuotes) {
+          if (c === '\r') i++;
           row.push(val.trim());
           if (row.some(cell => cell !== "")) rows.push(row);
           row = []; val = "";
-        } else { val += c; }
+        } else if (c !== '\r') { val += c; }
       }
       if (val !== "" || row.length > 0) {
         row.push(val.trim());
