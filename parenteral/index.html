@@ -137,8 +137,9 @@
     }
 
     function parseCSVToDrugs(text) {
-      text = text.replace(/^﻿/, '');
-      const lines = text.split(/?
+      text = text.replace(/^\uFEFF/, '');
+      const lines = text.split(/\r?\n/);
+?
 /);
       const firstLine = lines[0] || '';
       const delimiter = (firstLine.match(/;/g) || []).length >= (firstLine.match(/,/g) || []).length ? ';' : ',';
@@ -151,9 +152,11 @@
         else if (char === '"') { inQuotes = !inQuotes; }
         else if (char === delimiter && !inQuotes) { row.push(cell.trim()); cell = ''; }
         else if ((char === '
-' || (char === '' && next === '
+' || (char === '
+' && next === '
 ')) && !inQuotes) {
-          if (char === '') i++;
+          if (char === '
+') i++;
           row.push(cell.trim());
           if (row.some(c => c !== '')) rows.push(row);
           row = []; cell = '';
