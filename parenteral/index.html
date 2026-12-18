@@ -48,18 +48,48 @@
     .route-btn { flex: 1; min-width: 82px; padding: 8px 10px; border: 1px solid var(--border); background: var(--block-bg); border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.84rem; color: var(--text); text-align: center; }
     .route-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; align-items: start; }
+    /* Equal-height grid cells */
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; align-items: stretch; }
     @media (max-width: 480px) {
       .results-grid { grid-template-columns: 1fr; }
     }
 
-    .drug-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 5px solid var(--primary); }
+    /* Uniform card sizing */
+    .drug-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      border-left: 5px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
     .drug-card.dimmed { opacity: 0.55; }
-    .drug-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--block-border); }
+    .drug-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--block-border);
+      flex-shrink: 0;
+    }
 
-    .route-block { background: var(--block-bg); border: 1px solid var(--block-border); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
-    .route-block:last-child { margin-bottom: 0; }
+    .route-block {
+      background: var(--block-bg);
+      border: 1px solid var(--block-border);
+      border-radius: 8px;
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
     .route-block.not-rec { background: #fef2f2; border-color: #fecaca; }
+    @media (prefers-color-scheme: dark) {
+      .route-block.not-rec { background: rgba(239, 68, 68, 0.14); border-color: rgba(248, 113, 113, 0.35); }
+      .note-box { background: rgba(234, 179, 8, 0.16); color: #fde68a; }
+    }
     .route-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .route-tag { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; color: #fff; background: #475569; }
     .tag-IV_INJECT { background: #38bdf8; color: #0f172a; }
@@ -71,7 +101,8 @@
     .field { margin-bottom: 8px; font-size: 0.9rem; line-height: 1.4; }
     .field:last-child { margin-bottom: 0; }
     .label { font-weight: 700; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; display: block; }
-    .note-box { margin-top: 10px; padding: 8px 10px; background: #fef9c3; color: #713f12; border-left: 3px solid #eab308; font-size: 0.86rem; border-radius: 0 4px 4px 0; }
+    .note-box { margin-top: auto; padding: 8px 10px; background: #fef9c3; color: #713f12; border-left: 3px solid #eab308; font-size: 0.86rem; border-radius: 0 4px 4px 0; }
+    .note-spacer { margin-top: 10px; }
     .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 32px 16px; font-size: 0.95rem; }
   </style>
 </head>
@@ -306,26 +337,27 @@
         return;
       }
 
-      resultsDiv.innerHTML = matches.map(item => {
-        const allNotRec = selectedRoute && item.routes.every(r => (r.notes || '').toLowerCase().includes('not recommended'));
+      // Flatten routes into individual cards so every route gets its own uniform card with the drug title
+      const flatCards = matches.flatMap(item =>
+        item.routes.map(r => ({ drug: item.drug, route: r }))
+      );
+
+      resultsDiv.innerHTML = flatCards.map(({ drug, route: r }) => {
+        const isNotRec = (r.notes || '').toLowerCase().includes('not recommended');
         return `
-        <div class="drug-card ${allNotRec ? 'dimmed' : ''}">
-          <div class="drug-title">${item.drug}</div>
-          ${item.routes.map(r => {
-            const isNotRec = (r.notes || '').toLowerCase().includes('not recommended');
-            return `
-            <div class="route-block ${isNotRec ? 'not-rec' : ''}">
-              <div class="route-header">
-                <span class="route-tag tag-${r.route_code}">${r.route_label || r.route_code}</span>
-                ${isNotRec ? `<span class="not-rec-badge">⚠ NOT RECOMMENDED</span>` : ''}
-              </div>
-              <div class="field"><span class="label">Compatible Fluid</span>${r.compatible_fluid || '—'}</div>
-              <div class="field"><span class="label">Reconstitution</span>${r.reconstitution || '—'}</div>
-              <div class="field"><span class="label">Dilution</span>${r.dilution || '—'}</div>
-              <div class="field"><span class="label">Rate</span><strong>${r.rate || '—'}</strong></div>
-              ${r.notes ? `<div class="note-box"><strong>Notes:</strong> ${r.notes}</div>` : ''}
+        <div class="drug-card ${selectedRoute && isNotRec ? 'dimmed' : ''}">
+          <div class="drug-title">${drug}</div>
+          <div class="route-block ${isNotRec ? 'not-rec' : ''}">
+            <div class="route-header">
+              <span class="route-tag tag-${r.route_code}">${r.route_label || r.route_code}</span>
+              ${isNotRec ? `<span class="not-rec-badge">⚠ NOT RECOMMENDED</span>` : ''}
             </div>
-          `;}).join('')}
+            <div class="field"><span class="label">Compatible Fluid</span>${r.compatible_fluid || '—'}</div>
+            <div class="field"><span class="label">Reconstitution</span>${r.reconstitution || '—'}</div>
+            <div class="field"><span class="label">Dilution</span>${r.dilution || '—'}</div>
+            <div class="field"><span class="label">Rate</span><strong>${r.rate || '—'}</strong></div>
+            ${r.notes ? `<div class="note-spacer"><div class="note-box"><strong>Notes:</strong> ${r.notes}</div></div>` : ''}
+          </div>
         </div>
       `;}).join('');
     }
