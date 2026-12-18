@@ -139,7 +139,6 @@
     function parseCSVToDrugs(text) {
       text = text.replace(/^\uFEFF/, '');
       const lines = text.split(/\r?\n/);
-/);
       const firstLine = lines[0] || '';
       const delimiter = (firstLine.match(/;/g) || []).length >= (firstLine.match(/,/g) || []).length ? ';' : ',';
 
