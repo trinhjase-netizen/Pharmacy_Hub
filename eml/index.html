@@ -13,11 +13,13 @@
     :root {
       --primary: #0f766e; --bg: #f4f7f9; --card: #ffffff; --text: #1e293b;
       --muted: #64748b; --border: #cbd5e1; --note-bg: #f1f5f9;
+      --th-bg: #e6f4f1; --hover-bg: #f8fafc;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --primary: #14b8a6; --bg: #0f172a; --card: #1e293b; --text: #f1f5f9;
         --muted: #94a3b8; --border: #334155; --note-bg: #0f172a;
+        --th-bg: #134e4a; --hover-bg: #263349;
       }
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -50,9 +52,11 @@
     .az-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .az-btn.empty { opacity: 0.35; cursor: default; }
 
-    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .toolbar-actions { display: flex; align-items: center; gap: 8px; }
     .count { font-size: 0.85rem; color: var(--muted); }
     .toggle-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .toggle-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; align-items: start; }
     @media (max-width: 480px) {
@@ -67,6 +71,38 @@
     .badge.rx-s4 { background: #fee2e2; color: #991b1b; }
     .form-item { background: var(--note-bg); padding: 8px 10px; border-radius: 6px; font-size: 0.88rem; margin-top: 8px; line-height: 1.4; }
     .notes { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+
+    /* Table / List View Styles */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: var(--th-bg);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--hover-bg); }
+    td .badge { margin-bottom: 0; margin-right: 0; }
+
     .footer-note { margin-top: 24px; font-size: 0.8rem; color: var(--muted); text-align: center; }
   </style>
 </head>
@@ -109,10 +145,13 @@
 
     <div class="toolbar">
       <div class="count" id="resultCount"></div>
-      <button type="button" class="toggle-btn" id="showAllBtn">Show All</button>
+      <div class="toolbar-actions">
+        <button type="button" class="toggle-btn" id="viewToggleBtn">☰ List View</button>
+        <button type="button" class="toggle-btn" id="showAllBtn">Show All</button>
+      </div>
     </div>
 
-    <div class="cards-grid" id="listContainer"></div>
+    <div id="listContainer"></div>
 
     <p class="footer-note">
       This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
@@ -121,8 +160,10 @@
 
   <script>
     let GROUPED_MEDS = [];
+    let RAW_ROWS = [];
     let showAll = false;
     let selectedLetter = "";
+    let viewMode = localStorage.getItem("eml_view_mode") || "cards"; // "cards" or "list"
 
     const LEVEL_LABELS = {
       N: "Level N (Nurse Aid Post)",
@@ -142,7 +183,19 @@
     const versionBadge = document.getElementById("versionBadge");
     const syncBtn = document.getElementById("syncBtn");
     const showAllBtn = document.getElementById("showAllBtn");
+    const viewToggleBtn = document.getElementById("viewToggleBtn");
     const netStatus = document.getElementById("netStatus");
+
+    function updateViewButton() {
+      if (viewMode === "list") {
+        viewToggleBtn.textContent = "⊞ Card View";
+        viewToggleBtn.classList.add("active");
+      } else {
+        viewToggleBtn.textContent = "☰ List View";
+        viewToggleBtn.classList.remove("active");
+      }
+    }
+    updateViewButton();
 
     function updateOnlineStatus() {
       if (navigator.onLine) {
@@ -259,7 +312,9 @@
       const vRow = valid.find(r => r.version && r.version.trim() !== "");
       versionBadge.textContent = vRow ? vRow.version.trim() : "EML Nov 2023";
 
+      RAW_ROWS = [];
       const map = new Map();
+
       valid.forEach(r => {
         const rawMed = (r["medicine, form, strength"] || r.generic || "").trim();
         const conc = (r.concentration || "").trim();
@@ -267,10 +322,19 @@
         const level = (r["lowest level user"] || r.level || "").trim();
         const rx = (r.rx || "").trim();
         const code = (r["msupply code(s)"] || "").trim();
-
         const groupName = extractBaseName(rawMed);
-        const key = groupName.toLowerCase();
 
+        RAW_ROWS.push({
+          medicine: rawMed,
+          baseName: groupName,
+          concentration: conc || "-",
+          form: form || "-",
+          level: level,
+          rx: rx,
+          code: code
+        });
+
+        const key = groupName.toLowerCase();
         if (!map.has(key)) {
           map.set(key, {
             generic: groupName,
@@ -322,12 +386,68 @@
       const lvl = levelFilter.value;
 
       if (!showAll && !q && !rxVal && !lvl && !selectedLetter) {
-        resultCount.textContent = `${GROUPED_MEDS.length} medicines loaded • Search, filter, or tap Show All`;
+        const totalLabel = viewMode === "list"
+          ? `${RAW_ROWS.length} formulations loaded`
+          : `${GROUPED_MEDS.length} medicines loaded`;
+        resultCount.textContent = `${totalLabel} • Search, filter, or tap Show All`;
         showAllBtn.textContent = "Show All";
+        listContainer.className = "";
         listContainer.innerHTML = "";
         return;
       }
 
+      showAllBtn.textContent = showAll ? "Hide All" : "Show All";
+
+      if (viewMode === "list") {
+        const filteredRows = RAW_ROWS.filter(r => {
+          if (selectedLetter && r.medicine.charAt(0).toUpperCase() !== selectedLetter) return false;
+          if (rxVal && r.rx !== rxVal) return false;
+          if (lvl && r.level !== lvl) return false;
+          if (!q) return true;
+          const hay = `${r.medicine} ${r.baseName} ${r.concentration} ${r.form} ${r.level} ${r.rx} ${r.code}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        resultCount.textContent = `Showing ${filteredRows.length} of ${RAW_ROWS.length} formulations`;
+        listContainer.className = "table-wrap";
+
+        if (filteredRows.length === 0) {
+          listContainer.innerHTML = `<table><tbody><tr><td>No matching formulations found. Try clearing a filter or searching with a different term.</td></tr></tbody></table>`;
+          return;
+        }
+
+        const hasCodes = filteredRows.some(r => r.code !== "");
+
+        listContainer.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Medicine, Form, Strength</th>
+                <th>Concentration</th>
+                <th>Form</th>
+                <th>Lowest Level</th>
+                <th>Rx</th>
+                ${hasCodes ? "<th>mSupply Code</th>" : ""}
+              </tr>
+            </thead>
+            <tbody>
+              ${filteredRows.map(r => `
+                <tr>
+                  <td><strong>${escapeHtml(r.medicine)}</strong></td>
+                  <td>${escapeHtml(r.concentration)}</td>
+                  <td>${escapeHtml(r.form)}</td>
+                  <td>${r.level ? `<span class="badge level">Level ${escapeHtml(r.level)}</span>` : "-"}</td>
+                  <td>${r.rx ? `<span class="badge ${r.rx === 'SA' ? 'rx-sa' : 'rx-s4'}">${escapeHtml(r.rx)}</span>` : "-"}</td>
+                  ${hasCodes ? `<td>${escapeHtml(r.code || "-")}</td>` : ""}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+        return;
+      }
+
+      // Card View
       const filtered = GROUPED_MEDS.filter(m => {
         if (selectedLetter && m.generic.charAt(0).toUpperCase() !== selectedLetter) return false;
         if (rxVal && !m.rxSet.has(rxVal)) return false;
@@ -338,7 +458,7 @@
       });
 
       resultCount.textContent = `Showing ${filtered.length} of ${GROUPED_MEDS.length} medicines`;
-      showAllBtn.textContent = showAll ? "Hide All" : "Show All";
+      listContainer.className = "cards-grid";
 
       if (filtered.length === 0) {
         listContainer.innerHTML = `<div class="card"><h2>No matching medicines</h2><div class="notes">Try clearing a filter or searching with a different term.</div></div>`;
@@ -398,6 +518,13 @@
         syncBtn.textContent = "↻ Sync / Update";
       }
     }
+
+    viewToggleBtn.addEventListener("click", () => {
+      viewMode = viewMode === "cards" ? "list" : "cards";
+      localStorage.setItem("eml_view_mode", viewMode);
+      updateViewButton();
+      render();
+    });
 
     showAllBtn.addEventListener("click", () => {
       showAll = !showAll;
