@@ -1,13 +1,472 @@
-generic,brands,class,form,level,notes,version
-amoxicillin,"Amoxil, Clamoxyl",Penicillin antibiotic,250mg & 500mg capsule,H,check patient allergy before prescribing,EML v1.1 (Dec 2026)
-piperacillin tazobactam,Tazocin,Penicillin antibiotic,4.5g vial,H,check patient allergy before prescribing,
-amlodipine,Norvasc,Calcium channel blocker antihypertensive,"2.5mg, 10mg tablets",H,,
-dapagliflozin,Foxiga,SGLT2 inhibitor oral anti-diabetic,"5mg, 10mg tablet",S,restricted to specialist initiation,
-levonorgesterol,Postinor-1,progesterone only oral contraceptive,1.5mg,C,,
-phenytoin,Dilantin,anticonvulsant,100mg capsule,A,,
-phenytoin,DBL,anticonvulsant,250mg/5mL ampoule,N,,
-rifampicin isoniazid pryrazinamide ethambutol,,anti-tuberculosis antibiotic,150mg 75mg 400mg 275mg,H,for use in active TB treatment only,
-diclofenac,"Voltaren, Clonac",Non-steroid anti-imflammatory,"25mg, 50mg tablet",H,,
-rifapentine,,anti-tuberculosis antibiotic,300mg,S,for use in latent TB prophylaxis,
-azithromycin,Zithromax,macrolide,500mg tablet & vials,H,,
-nifedipine,"Nifelat, Adalat Oros",Calcium channel blocker antihypertensive,"10mg tablet, 20mg, 30mg MR tablet",,,
+"Medicine, Form, Strength",Concentration,Form,Lowest Level User,Rx
+Acetazolamide,250mg,tabs,A,S4
+Acetylcysteine,200mg in 1ml,inj,S,S4
+Aciclovir,3%,eye ointment,S,S4
+Aciclovir,400mg,tabs,S,S4
+Acriflavinium (Acriflavine) in spirit,0.2% in 70%,solution,N,SA
+Activated Charcoal,5g in 100mL,powder mixture,N,SA
+Acyclovir injection,250mg/10mL or 500mg/10mL,powder,H,S4
+Adenosine,3mg in 1ml,inj,S,S4
+Albendazole,200mg,tabs,N,SA
+Allopurinol,100mg,tabs,H,S4
+Amethocaine minims,0.50%,eye drops,H,S4
+Aminophylline,250mg in 10ml,inj,A,S4
+Amiodarone,50mg in 1ml,inj,S,S4
+Amiodarone,200mg,tabs,S,S4
+Amitriptyline,50mg,tabs,H,S4
+Amoxicillin,250mg in 5ml,suspension,H,S4
+Amoxicillin,250mg,tabs/caps,N,SA
+Amoxicillin/Clavulanic Acid,125mg/32.5mg in 5ml,suspension,S,S4
+Amoxicillin/Clavulanic Acid,500mg/125mg,tabs,S,S4
+Amphotericin B,50mg,DP inj,H,S4
+Ampicillin,500mg,DP inj,N,S4
+Anti-haemorrhoid,,supps,H,S4
+Antiseptic Soap,,soap,N,SA
+Artemether/Lumefantrine 6x1,20mg/120mg,tabs,N,SA
+Artemether/Lumefantrine 6x2,20mg/120mg,tabs,N,SA
+Artemether/Lumefantrine 6x3,20mg/120mg,tabs,N,SA
+Artemether/Lumefantrine 6x4,20mg/120mg,tabs,N,SA
+Artesunate,60mg,inj,N,SA
+Aspirin,300mg,tabs,A,SA
+Aspirin coated,100 mg,tabs,H,SA
+Atenolol,50mg,tabs,H,S4
+Atracurium besilate,25mg in 2.5ml,inj,H,S4
+Atropine,1%,eye drops,H,S4
+Atropine sulfate,600mcg in 1ml,inj,H,S4
+Azathioprine,50mg,tabs,S,S4
+Azithromycin,500mg,tabs,N,SA
+Baclofen,10mg,tabs,S,S4
+BCG vaccine (Mycobacterium bovis) 20 dose amp and diluent,,inj,N,SA
+Beclometasone,100mcg/dose,inhaler,H,S4
+Benzathine Penicillin 1.2 Mega IU,0.9g,inj,N,SA
+Benzathine Penicillin 2.4 Mega IU,1.8g,inj,H,S4
+Benzoic acid/salicylic acid/sulphur (B.S.S),6%/3%/3%,ointment,N,SA
+Benztropine mesilate,2mg in 2ml,inj,A,S4
+Benzyl benzoate 200ml,25%,lotion,N,SA
+Benzylpenicillin 1 Mega Unit,600mg,inj,N,SA
+Benzylpenicillin 5 Mega Units,3g,inj,N,SA
+Betamethasone valerate,0.10%,cream,H,S4
+Betamethasone/Neomycin 5ml,0.1% / 0.5%,eye/ear drops,S,S4
+Bevacizumab,25mg in 1ml,inj,S,S4
+Bisacodyl,10mg,supps,H,SA
+Bisacodyl,5mg,tabs,A,SA
+Bisoprolol,2.5mg,tabs,H,S4
+Bisoprolol,5mg,tabs,H,S4
+Bleomycin,"15,000 IU",inj,S,S4
+Bromocriptine,2.5mg,tabs,H,S4
+Bupivacaine plain 20ml,0.50%,inj,H,S4
+Bupivacaine spinal heavy (+glucose) 4ml,0.50%,inj,H,S4
+Busulfan,2mg,tabs,S,S4
+Cabergoline,1mg,tabs,S,S4
+Caffeine Citrate,5mg in 1ml,oral liquid,S,S4
+Calcium,1000 mg,tabs,H,S4
+Calcium Carbonate,600mg,tabs,H,S4
+Calcium Folinate (Folinic acid),15mg,tabs,S,S4
+Calcium Folinate (Folinic acid) 5ml,10mg in 1ml,inj,S,S4
+Calcium Gluconate 10ml,10%,inj,C,S4
+Captopril,25mg,tabs,S,S4
+Carbachol,0.01%,inj,S,S4
+Carbamazepine,200mg,tabs,A,S4
+Carbimazole,5mg,tabs,H,S4
+Carboplatin,150mg in 15ml,inj,S,S4
+Cefazolin,1g,DP inj,H,S4
+Cefazolin,500mg,DP inj,H,S4
+Cefixime,400mg,tab,C,SA
+Cefotaxime,500mg,DP inj,S,S4
+Cefotaxime,1g,DP inj,S,S4
+Ceftriaxone,1g,inj,S,S4
+Chloramphenicol,250mg,caps,C,S4
+Chloramphenicol,1%,eye ointment,A,S4
+Chloramphenicol,0.50%,eye drops,C,S4
+Chloramphenicol sodium succinate,1g,DP inj,C,S4
+Chloramphenicol/Prednisolone,5%/0.5%,eye drops,S,S4
+Chlorhexidine,4%,hand wash,H,SA
+Chlorhexidine 100g,1%,obstetric cream,N,SA
+Chlorhexidine 20g,0.50%,skin cream,N,SA
+Chlorhexidine in spirit bottle 1L,0.5% in 70%,solution,C,SA
+Chlorhexidine mouth wash 200ml,0.20%,solution,A,SA
+Chlorhexidine/Cetrimide conc. (Savlon®),1.5% / 15%,solution,A,SA
+Chlorine (effervescent),1g,tabs (non oral),N,SA
+Chloroquine,150mg base,tabs,N,SA
+Chlorphenamine (Chlorpheniramine),4mg,tabs,A,S4
+Chlorpromazine,50mg in 2ml,inj,H,S4
+Chlorpromazine,100mg,tabs,H,S4
+Ciprofloxacin,250mg,tabs,S,S4
+Ciprofloxacin,200mg in 100ml,inj,S,S4
+Ciprofloxacin,250mg in 5ml,suspension,S,S4
+Ciprofloxacin 10ml,0.30%,eye drops,S,S4
+Cisplatin,50mg in 50ml,inj,S,S4
+Cisplatin,100mg in 100ml,inj,S,S4
+Clarithromycin,250mg,tabs,S,S4
+Clindamycin,150mg,caps,H,S4
+Clindamycin,600mg in 4ml,inj,S,S4
+Clofazimine,50mg,caps,H,S4
+Clomifene,50mg,tabs,S,S4
+Clopidogrel,75mg,tabs,H,S4
+Clotrimazole,1%,skin cream,A,S4
+Clotrimazole,500mg,pessary,A,S4
+Clotrimazole,2%,vaginal cream,A,S4
+Cloxacillin,250mg,caps,A,S4
+Cloxacillin sodium,500mg,DP inj,A,SA
+Cloxacillin sodium,1g,DP inj,H,S4
+Codeine phosphate,30mg,tabs,H,S4
+Colchicine,0.5mg,tabs,H,S4
+Copper IUD,T380A®,IUD,C,SA
+Cortisone acetate,5mg,tabs,S,S4
+Co-trimoxazole,240mg in 5mL,suspension,H,S4
+Co-trimoxazole,480mg,tabs,N,SA
+Cromoglycate,2%,eye drops,S,S4
+Cyclopentolate minims,0.50%,eye drops,H,S4
+Cyclophosphamide,1g,DP inj,S,S4
+Cyclophosphamide,50mg,tabs,S,S4
+Cyclophosphamide,500mg,DP inj,S,S4
+Cycloserine,250mg,tabs,S,S4
+Cytarabine,100mg in 1ml,inj,S,S4
+Dacarbazine,200mg,inj,S,S4
+Dactinomycin (Actinomycin D),0.5mg,inj,S,S4
+Dapsone,100mg,tabs,H,S4
+Depo Medroxyprogesterone Acetate Subcutaneous(DMPA SC),104mg,inj,C,SA
+Desferrioxamine,500mg,DP inj,S,S4
+Desmopressin,200mcg,tabs,S,S4
+Dexamethasone,4mg in 1ml,inj,C,S4
+Dexamethasone,0.5mg,tabs,S,S4
+Dexamethasone,4mg,tabs,S,S4
+Dexamethasone 10ml,0.10%,eye drops,H,S4
+Dexamethasone/Neomycin,0.1%/0.5%,eye drops,S,S4
+Dextrose 500ml,10%,infusion,C,SA
+Dextrose 50ml,50%,inj,N,SA
+Dextrose in sodium chloride 1000ml,5% in 0.9%,infusion,C,SA
+Diazepam,10mg in 2ml,inj,N,S4
+Diazepam,5mg,tabs,H,S4
+Diclofenac,25mg,tabs,S,S4
+Diethylcarbamazine,50mg,tabs,S,S4
+Digoxin,50mcg in 2ml,inj,H,S4
+Digoxin,500mcg in 2ml,inj,H,S4
+Digoxin,62.5mcg,tabs,H,S4
+Digoxin,250mcg,tabs,H,S4
+Digoxin,50mcg in 1ml,elixir,H,S4
+Disinfectant Phenolic hospital grade,1%,liquid,H,SA
+Dobutamine,250mg in 20ml,inj,S,S4
+Dopamine,200mg in 5ml,inj,S,S4
+Dorzolamide,2%,eye drops,S,S4
+Doxorubicin 25ml,2mg in 1ml,inj,S,S4
+Doxycycline,100mg,tabs/caps,A,S4
+Econazole,1%,eye drops,S,S4
+Efavirenz,600mg,tabs,S,S4
+Enalapril,5mg,tabs,H,S4
+Ephedrine,30mg in 1ml,inj,H,S4
+Epinephrine (Adrenaline),1mg in 1ml,inj,N,SA
+Erythromycin,1g,inj,S,S4
+Erythromycin,200mg in 5ml,suspension,H,S4
+Erythromycin,250mg,tabs,A,S4
+Ethambutol,100mg,tabs,H,S4
+Ethambutol,400mg,tabs,A,S4
+Ethanol Alcohol,95%,solution,H,S4
+Ethinylestradiol,0.01mg,tabs,S,S4
+Ethyl Chloride spray can 100ml,,solution,H,S4
+Etoposide (conventional),100mg in 1ml,inj,S,S4
+F-100 Therapeutic Milk,,powder,H,S4
+F-75 Therapeutic Milk,,powder,H,S4
+Fentanyl citrate,100mcg in 2ml,inj,H,S4
+Ferrous sulfate,30mg in 1ml,liquid,N,SA
+Ferrous sulfate/folic acid,200mg/0.4mg,tabs,N,SA
+Flucloxacillin,125mg in 5ml,suspension,H,S4
+Fluconazole,200mg,caps,S,S4
+Fluconazole,200mg in 100ml,inj,S,S4
+Fludrocortisone,0.1mg,tabs,S,S4
+Flumazenil,0.1mg in 1 ml,inj,H,S4
+Fluorescin eye strips box/100,,paper strips,H,S4
+Fluorometholone,0.10%,eye drops,S,S4
+Fluorouracil,500mg in 10ml,inj,S,S4
+Fluoxetine,20mg,caps,H,S4
+Fluphenazine decanoate,25mg,depot inj,A,S4
+Folic acid,5mg,tabs,A,SA
+Formaldehyde solution 2L,37%,solution,H,S4
+Furosemide (Frusemide),20mg in 2ml,inj,A,S4
+Furosemide (Frusemide),20mg,tabs,S,S4
+Furosemide (Frusemide),40mg,tabs,A,S4
+Gaviscon® (or equivalent),,tabs,H,S4
+Gentamicin,80mg in 2ml,inj,A,S4
+Gentamicin 10ml,0.30%,eye drops,H,S4
+Gentian violet paint,0.50%,solution,N,SA
+Glibenclamide,5mg,tabs,A,S4
+Glipizide,5mg,tabs,S,S4
+Glutaral (Glutaraldehyde),2%,solution,H,S4
+Glyceryl trinitrate,0.6mg,tabs,H,S4
+Glycopyrronium bromide (Glycopyrrolate),200mcg in 1ml,inj,S,S4
+Griseofulvin,500mg,tabs,A,S4
+Haloperidol,5mg in 1ml,inj,A,S4
+Haloperidol,5mg,tabs,A,S4
+Halothane anaesthetic,,liquid,H,S4
+Heberprot-P,75mcg,inj,S,S4
+Heparin,"25,000IU in 5ml",inj,H,S4
+Heparinised saline,50IU in 5ml,inj,H,S4
+Hepatitis B vaccine (10 doses vial),10mcg in 0.5ml,inj,N,SA
+Hepatitis B vaccine (single dose vial),10mcg in 0.5ml,inj,N,SA
+Homatropine,2%,eye drops,H,S4
+Human Papillomavirus vaccine (Gardasil®),0.5ml,inj,N,SA
+Hyaluronidase,"1,500IU",inj,S,S4
+Hydralazine,20mg,DP inj,C,S4
+Hydralazine,25mg,tabs,C,S4
+Hydrochlorothiazide,25mg,tabs,H,S4
+Hydrocortisone,1%,cream,H,S4
+Hydrocortisone,4mg,tabs,S,S4
+Hydrocortisone sodium,100mg,DP inj,A,S4
+Hydrogen Peroxide,30%,solution,H,S4
+Hydroxycarbamide (Hydroxyurea),500mg,caps,S,S4
+Hydroxychloroquine,200mg,tabs,S,S4
+Hydroxycobalamin (Vitamin B12),1mg in 1ml,inj,H,S4
+Hydroxypropylmethylcellulose,20mg in 1ml,inj,H,S4
+Hyoscine Butylbromide,20mg in 1ml,inj,H,S4
+Hyoscine Butylbromide,10mg,tabs,H,S4
+Hypromellose,0.50%,eye drops,H,S4
+Ibuprofen,100mg in 5ml,suspension,S,S4
+Ibuprofen,200mg,tabs,H,S4
+Idoxuridine 5g,0.50%,eye ointment,S,S4
+Imatinib,100mg,caps,S,S4
+Inactivated Polio vaccine,0.5mL,inj,N,SA
+Indometacin,25mg,tabs,A,SA
+Insulin biphasic 30/70 10ml,100IU in 1ml,inj,A,S4
+Insulin isophane 10ml,100IU in 1ml,inj,H,S4
+Insulin soluble 10ml,100IU in 1ml,inj,A,S4
+Iodine tincture 500ml,,solution,H,S4
+Ipratropium,250mcg in 1ml,nebuliser soln,S,S4
+Iron dextran 2ml,50mg in 1ml,inj,H,S4
+Isoflurane anaesthetic,,liquid,H,S4
+Isoniazid,300mg,tabs,H,S4
+Isoniazid,100mg,tabs,H,S4
+Isopropyl alcohol,70%,solution,H,S4
+Isosorbide dinitrate,10mg,tabs,S,S4
+Ivermectin,3mg,tabs,N,S4
+Kanamycin,1g in 4ml,inj,S,S4
+Ketamine,500mg in 10ml,inj,H,S4
+Ketoconazole,200mg,tabs,S,S4
+Lactulose 500ml,3.34g in 5ml,syrup,S,S4
+Lamivudine,10mg in 5ml,suspension,S,S4
+Lamivudine,150mg,tabs,S,S4
+Lamivudine/Tenofovir/Efavirenz,300/300/600mg,tabs,S,S4
+Lamivudine/Zidovudine,150/300mg,tabs,S,S4
+Lamivudine/Zidovudine/Efavirenz,150/300/600mg,tabs,S,S4
+Latanoprost,0.05%,eye drops,S,S4
+Levodopa/Carbidopa,100mg/25mg,tabs,S,S4
+Levodopa/Carbidopa,250mg/25mg,tabs,S,S4
+Levofloxacin,250mg,tabs,S,S4
+Levofloxacin,500mg,tabs,S,S4
+Levonorgestrel,1.5mg,tabs,C,S4
+Levonorgestrel (Jadelle®),75mg,releasing implant,S,S4
+Levonorgestrel (Microlut® or equiv),0.03mg,tabs,N,SA
+Levonorgestrel/Ethinylestradiol (Microgynon® or equiv),0.15mg/0.03mg,tabs,N,SA
+Lidocaine (Lignocaine),0.50%,inj,H,S4
+Lidocaine (Lignocaine),1%,inj,N,SA
+Lidocaine (Lignocaine),10%,spray,H,S4
+Lidocaine (Lignocaine) topical solution,4%,solution,H,S4
+Lidocaine (Lignocaine)/Chlorhexidine,2% / 0.05%,gel,A,SA
+"Lidocaine (Lignocaine)/Epinephrine (Adrenaline) 20ml (1:200,000)",2%,inj,H,S4
+Loperamide,2mg,tabs,S,S4
+Lopinavir/Ritonavir,200mg/50mg,tabs,S,S4
+Losartan,50mg,tabs,H,S4
+Lubricating jelly,,gel,A,SA
+Magnesium sulfate,50%,inj,C,S4
+Magnesium trisilicate,250mg/120mg,tabs,N,SA
+Mannitol 500ml,20%,inj,H,S4
+MB adult leprosy pack: Rifampicin 300mg/clofazimine100mg-50mg/dapsone100mg,,tabs,H,S4
+MB child leprosy pack: Rifampicin 300mg/clofazimine 50mg/dapsone 50mg,,tabs,H,S4
+Measles Rubella vaccine and diluent,0.5ml,inj,N,SA
+Medroxyprogesterone (Depo Provera® or equiv),150mg in 1ml,inj,N,SA
+Melphalan,2mg,tabs,S,S4
+Mercaptopurine,50mg,tabs,S,S4
+Meropenem,500mg,inj,S,S4
+Mesterolone,25mg,tabs,S,S4
+Metaraminol,10mg in 1ml,inj,S,S4
+Metformin,500mg,tabs,H,S4
+Methotrexate,50mg in 2ml,inj,S,S4
+Methotrexate,2.5mg,tabs,H,S4
+Methyl salicylate 20g,0.10%,ointment,C,SA
+Methyldopa,250mg,tabs,A,S4
+Methylene blue,50mg in 5ml,inj,S,S4
+Methylprednisolone,40mg in 1ml,inj,S,S4
+Methylprednisolone,500mg,inj,H,S4
+Metoclopramide,10mg in 2ml,inj,N,S4
+Metoclopramide,10mg,tabs,A,SA
+Metronidazole,500mg,suppositories,A,S4
+Metronidazole,500mg in 100ml,inj,H,S4
+Metronidazole,200mg in 5ml,suspension,H,S4
+Metronidazole,200mg or 250mg,tabs,A,S4
+Midazolam,5mg in 5ml,inj,C,S4
+Midazolam,,nasal spray,H,S4
+Misoprostol,200mcg,tabs,S,S4
+Molnupiravir Tabs 200mg,200 mg,tabs,H,S4
+Morphine,10mg in 1ml,inj,N,S4
+Morphine,5mg in 5ml,mixture,H,S4
+Morphine,10mg,SR tabs,A,S4
+Multivitamin,,tabs,N,SA
+Multivitamin drops 30ml,,liquid,N,SA
+Naloxone,400mcg in 1ml,inj,H,S4
+Naloxone-neonatal,40mcg in 2ml,inj,H,S4
+Naphazoline/Antazoline,0.025%/0.5%,eye drops,S,S4
+Natamycin,5%,eye drops,S,S4
+Neostigmine,0.5mg in 1ml,inj,H,S4
+Neostigmine,2.5mg in 1ml,inj,H,S4
+Nevirapine,10mg in 1ml,suspension,S,S4
+Nevirapine,200mg,tabs,S,S4
+Nifedipine,10mg,tabs,H,S4
+Nifedipine,20mg,SR tabs,H,S4
+Nitrofurantoin,50mg,tabs,A,S4
+Norepinephrine (Noradrenaline),2mg in 2ml,inj,H,S4
+Norethisterone,5mg,tabs,H,S4
+Nutrition Plus,,suspension,H,S4
+Nystatin,"100,000U",pessary,A,S4
+Nystatin oral drops,"100,000U in 1ml",suspension,A,S4
+Olive oil,,ear drops,C,SA
+Omeprazole,20mg,caps,H,S4
+Omeprazole,40mg,inj,S,S4
+Ondansetron,2mg in 1ml,inj,S,S4
+Ondansetron,8mg,disintegrating tabs,S,S4
+Oral Polio Vaccine,10 doses in 1vial,liquid,N,SA
+Oral Rehydration Salts,,powder,N,SA
+Oxybutynin,5mg,tabs,S,S4
+Oxycodone,5mg,tabs,H,S4
+Oxytocin,5IU in 1ml,inj,N,SA
+Oxytocin/Ergometrine (Syntometrine®),5IU/ 0.5mg,inj,H,S4
+Pancuronium,4mg in 2ml,inj,H,S4
+Paracetamol,500mg,inj,S,S4
+Paracetamol,250mg,suppository,A,S4
+Paracetamol,500mg,suppository,H,S4
+Paracetamol,120mg in 5ml,syrup,H,S4
+Paracetamol,125mg,suppository,S,S4
+Paracetamol,100mg,tabs,N,SA
+Paracetamol,500mg,tabs,N,SA
+Paracetamol/Codeine Phosphate,500mg/8mg,tabs,H,SA
+Pentavalent Vaccine (DPT-HEPB-HIB),,inj,N,SA
+Permethrin,10mg in 1ml,solution,H,S4
+Pethidine,50mg in 1ml,inj,S,S4
+Pethidine,100mg in 2ml,inj,S,S4
+Phenobarbital (Phenobarbitone),200mg in 1ml,inj,N,S4
+Phenobarbital (Phenobarbitone),30mg,tabs,A,S4
+Phenoxybenzamine,10mg,caps,S,S4
+Phenoxymethylpenicillin (Penicillin V),250mg,tabs,N,SA
+Phenylephrine minims,2.50%,eye drops,H,S4
+Phenylephrine minims,10%,eye drops,H,S4
+Phenytoin,250mg in 5ml,inj,H,S4
+Phenytoin,100mg,tabs,A,S4
+Phytomenadione (Vitamin K),1mg in 1ml,inj,N,SA
+Phytomenadione (Vitamin K),10mg in 1ml,inj,H,S4
+Picoprep (Sodium picosulfate 10.3mg),15.5g,oral powder,H,SA
+Pilocarpine,4%,eye drops,H,S4
+Pneumococcal conjugate vaccine - PCV13,0.5mL,inj,N,SA
+Polygeline infusion (Haemaccel® or equiv),,infusion,H,S4
+Polyhydroxymethylcellulose,2%,eye gel,S,S4
+Potassium chloride,600mg,SR tabs,H,S4
+Potassium chloride 10ml,10%,inj,H,S4
+Povidone iodine 500ml,10%,solution,A,SA
+Povidone iodine surgical hand scrub,7.50%,solution,H,S4
+Pralidoxime,1g in 5ml,inj,H,S4
+Prazosin,1mg,tabs,S,S4
+Prednisolone,5mg,tabs,C,S4
+Prednisolone,25mg,tabs,H,S4
+Prednisolone 10ml,0.50%,eye/ear drops,H,S4
+Prednisolone 5ml,1%,eye drops,H,S4
+Pregnancy Test Kit,,diagnostic tool,A,S4
+Prilocaine/Felypressin dental 2.2ml,3%,inj,A,SA
+Primaquine,7.5mg,tabs,N,SA
+Probenecid,500mg,tabs,A,S4
+Procaine Benzylpenicillin Fort 4 mega IU (Procaine Penicillin),250mg in 1ml,inj,N,SA
+Procarbazine,50mg,tabs,S,S4
+Prochlorperazine,12.5mg in 1ml,inj,H,S4
+Promethazine,10mg,tabs,N,SA
+Promethazine,25mg,tabs,A,SA
+Promethazine,50mg in 2ml,inj,A,SA
+Promethazine,5mg in 5ml,suspension,S,S4
+Propofol,200mg in 20ml,inj,S,S4
+Propranolol,1mg in 1ml,inj,H,S4
+Propranolol,40mg,tabs,H,S4
+Propylthiouracil,50mg,tabs,S,S4
+Protamine,50mg in 5ml,inj,S,S4
+Prothionamide,250mg,tabs,S,S4
+Pyrazinamide,400mg,tabs,H,S4
+Pyridostigmine,60mg,tabs,S,S4
+Pyridoxine (Vitamin B6),50mg,tabs,H,S4
+Quinine dihydrochloride,600mg in 10ml,inj,N,S4
+Quinine sulfate,300mg,tabs,N,S4
+Ranitidine,150mg,tabs,A,S4
+Ranitidine,25mg in 1ml,inj,H,S4
+Ranitidine,15mg in 1ml,liquid,S,S4
+Ready-to-Use Theraputic Food (RUTF),,nut,S,S4
+ReSoMal oral rehydration salt,,powder,H,S4
+Rifampicin,150mg,caps,A,S4
+Rifampicin,300mg,caps,A,S4
+Rifampicin,100mg in 5ml,syrup,H,S4
+Rifampicin/Isoniazid,150mg/75mg,tabs,H,S4
+Rifampicin/Isoniazid,300mg/150mg,tabs,A,S4
+Rifampicin/Isoniazid (dispersable),75mg/50mg,tabs,H,S4
+Rifampicin/Isoniazid/Pyrazinamide (dispersable),75/50/150mg,tabs,H,S4
+Rifampicin/Isoniazid/Pyrazinamide/Ethambutol,150/75/400/275mg,tabs,H,S4
+Risperidone,2mg,tabs,S,S4
+Rocuronium bromide,50mg in 5ml,inj,H,S4
+Salbutamol,100mcg/dose,inhaler,N,SA
+Salbutamol,0.5mg in 1ml,inj,S,S4
+Salbutamol,5mg in 1ml,nebuliser soln,C,SA
+Salbutamol,4mg,tabs,N,SA
+Silver nitrate pencil,75%,pencil,A,SA
+Silver sulphadiazine 50g,1%,cream,A,SA
+Simvastatin,20mg,tabs,H,S4
+Soda lime granules 5L,,powder,H,S4
+Sodium bicarbonate 20ml,8.40%,inj,H,S4
+Sodium chloride 1000ml,0.90%,infusion,N,SA
+Sodium chloride 10ml,0.90%,inj,H,SA
+Sodium chloride 30ml,0.90%,irrigation,H,S4
+Sodium chloride powder 5kg,,powder,H,SA
+Sodium citrate 30ml sachets,8.80%,powder,H,S4
+Sodium lactate comp (Hartmann's) 1000ml,,infusion,A,SA
+Sodium nitroprusside,50mg,infusion,S,S4
+Sodium Polystyrene (Resonium A®),454g,powder,H,S4
+Sodium tetradecyl 2ml,3%,inj,S,S4
+Spectinomycin,2g,DP inj,H,S4
+Spironolactone,25mg,tabs,H,S4
+STI pack: Azithromycin(2)/Cefixime(1),500/400mg,tabs,N,SA
+Streptokinase,"1,500,000 IU",inj,S,S4
+Streptomycin,1g,inj,H,S4
+Sumatriptan,50mg,tabs,S,S4
+Suxamethonium,100mg in 2ml,inj,H,S4
+Tamoxifen,20mg,tabs,H,S4
+TB pack category I & III,,tabs,H,S4
+TB pack category II,,tabs/inj,H,S4
+Tenofovir disoproxil fumarate,300mg,tabs,S,S4
+Terbinafine,250mg,tabs,H,S4
+Tetanus Diphtheria vaccine,10 doses in 1vial,inj,N,SA
+Tetracycline 4g tube,1%,eye ointment,N,SA
+Thiopental,0.5g,DP inj,H,S4
+Thyroxine,0.1mg,tabs,H,S4
+Timolol,0.25%,eye drops,H,S4
+Timolol,0.50%,eye drops,H,S4
+Tinidazole,500mg,tabs,A,SA
+Tocilizumab (Actemra®) 400mg/20ml,400mg/20ml,injection,S,S4
+Tranexamic acid,100mg in 1ml,inj,S,S4
+Triamcinolone,40mg in 1ml,inj,S,S4
+Trihexyphenidyl (Benzhexol),5mg,tabs,A,S4
+Trimethoprim,300mg,tabs,H,S4
+Tropicamide 15ml,1%,eye drops,H,S4
+Tuberculin PPD (Mantoux) 10ml,,inj,A,SA
+Urine reagent strip multitest,,strips,H,S4
+Valproate sodium,200mg,EC tabs,S,S4
+Valproate sodium,500mg,EC tabs,S,S4
+Valproate sodium,200mg in 5ml,elixir,S,S4
+Vancomycin,500mg,DP inj,S,S4
+Vecuronium,4mg,inj,H,S4
+Verapamil,80mg,tabs,S,S4
+Verapamil,5mg in 2ml,inj,S,S4
+Vinblastine,1mg in 1ml,inj,S,S4
+Vincristine,2mg in 2ml,inj,S,S4
+Vitamin A,"100,000IU",caps,N,SA
+Warfarin (Coumadin®),1mg,tabs,H,S4
+Warfarin (Coumadin®),2mg,tabs,H,S4
+Warfarin (Coumadin®),5mg,tabs,H,S4
+Warfarin (Marevan®),1mg,tabs,H,S4
+Warfarin (Marevan®),3mg,tabs,H,S4
+Warfarin (Marevan®),5mg,tabs,H,S4
+Water for Injection 10ml,,inj,N,SA
+Yellow fever Vaccine single dose,,inj,H,S4
+Zidovudine,50mg in 5ml,solution,S,S4
+Zidovudine,300mg,caps,S,S4
+Zinc sulfate (dispersible),20mg,tabs,N,SA
+"This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.",,,,
