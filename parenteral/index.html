@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="../manifest.json" />
   <title>Parenteral Drug Administration Guide</title>
@@ -149,18 +150,17 @@
         if (char === '"' && inQuotes && next === '"') { cell += '"'; i++; }
         else if (char === '"') { inQuotes = !inQuotes; }
         else if (char === delimiter && !inQuotes) { row.push(cell.trim()); cell = ''; }
-        else if ((char === '
-' || (char === '
-' && next === '
-')) && !inQuotes) {
-          if (char === '
-') i++;
+        else if ((char === '\n' || (char === '\r' && next === '\n')) && !inQuotes) {
+          if (char === '\r') i++;
           row.push(cell.trim());
           if (row.some(c => c !== '')) rows.push(row);
           row = []; cell = '';
-        } else { cell += char; }
+        } else if (char !== '\r') { cell += char; }
       }
-      if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
+      if (cell || row.length) {
+        row.push(cell.trim());
+        if (row.some(c => c !== '')) rows.push(row);
+      }
       if (rows.length < 2) return [];
 
       let headerIdx = 0;
