@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="../manifest.json" />
+  <title>Solomon Islands Antibiotic Guidelines | Clinical Hub</title>
+  <style>
+    :root {
+      --bg: #f4f7f9; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+      --primary: #0f766e; --primary-soft: #f0fdfa; --border: #cbd5e1;
+      --block-bg: #f8fafc; --block-border: #e2e8f0;
+      --regimen-bg: #ecfdf5; --regimen-border: #10b981; --regimen-text: #064e3b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
+        --primary: #14b8a6; --primary-soft: rgba(20, 184, 166, 0.14); --border: #334155;
+        --block-bg: #0f172a; --block-border: #334155;
+        --regimen-bg: rgba(16, 185, 129, 0.14); --regimen-border: #14b8a6; --regimen-text: #a7f3d0;
+      }
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 16px 16px 40px 16px; line-height: 1.45; }
+    .container { max-width: 1120px; width: 100%; margin: 0 auto; }
+
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .back-btn { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.88rem; background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; }
+    .status { font-size: 0.72rem; padding: 3px 9px; border-radius: 12px; font-weight: 600; background: #ccfbf1; color: #115e59; }
+    .status.offline { background: #fef3c7; color: #92400e; }
+
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    h1 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); margin: 0; color: var(--primary); }
+    .version-line { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn-action { background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 0.78rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+    .btn-action:hover { border-color: var(--primary); color: var(--primary); }
+
+    .offline-banner { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; color: #92400e; padding: 9px 12px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 14px; }
+
+    .controls-panel { position: sticky; top: 8px; z-index: 10; background: var(--card); padding: 12px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 16px; }
+    .filter-grid { display: grid; grid-template-columns: 2fr 1.3fr; gap: 8px; }
+    @media (max-width: 680px) {
+      .filter-grid { grid-template-columns: 1fr; }
+    }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    input[type="text"], select { width: 100%; padding: 10px 12px; font-size: 15px; border: 1.5px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); outline: none; }
+    input[type="text"] { padding-right: 34px; }
+    input[type="text"]:focus, select:focus { border-color: var(--primary); }
+    .clear-btn { position: absolute; right: 10px; background: #e2e8f0; border: none; border-radius: 50%; width: 22px; height: 22px; font-weight: bold; color: #475569; cursor: pointer; display: none; }
+
+    .pop-filters { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .pop-btn { flex: 1; min-width: 90px; padding: 7px 10px; border: 1px solid var(--border); background: var(--block-bg); border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.82rem; color: var(--text); text-align: center; }
+    .pop-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.84rem; color: var(--muted); }
+
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 14px; align-items: start; }
+    @media (max-width: 480px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--primary); border-radius: 10px; padding: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #ccfbf1; color: #115e59; }
+    .badge.pop { background: #eff6ff; color: #1e3a8a; }
+    .badge.page { background: var(--block-bg); color: var(--muted); border: 1px solid var(--border); text-decoration: none; }
+    .badge.page:hover { border-color: var(--primary); color: var(--primary); }
+
+    .card h2 { font-size: 1.08rem; margin: 4px 0 2px 0; color: var(--primary); line-height: 1.3; }
+    .chapter-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+
+    .regimen-box { background: var(--regimen-bg); border-left: 3px solid var(--regimen-border); color: var(--regimen-text); padding: 10px 12px; border-radius: 0 6px 6px 0; font-size: 0.88rem; margin-bottom: 10px; white-space: pre-line; font-weight: 600; }
+    .details-text { font-size: 0.86rem; color: var(--text); white-space: pre-line; }
+    .expand-btn { background: none; border: none; color: var(--primary); font-weight: 600; font-size: 0.82rem; padding: 6px 0 0 0; cursor: pointer; }
+    .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 32px 16px; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="../index.html" class="back-btn">← Hub Menu</a>
+      <span class="status" id="netStatus">Online</span>
+    </div>
+
+    <header>
+      <div>
+        <h1>Solomon Islands Antibiotic Guidelines</h1>
+        <div class="version-line" id="versionLine">Loading guidelines...</div>
+      </div>
+      <div class="header-actions">
+        <a href="solomon-islands-antibiotic-guidelines-2026.pdf" target="_blank" rel="noopener" class="btn-action" id="pdfLink">📄 Original PDF</a>
+        <button type="button" class="btn-action" id="syncBtn">↻ Sync / Update</button>
+      </div>
+    </header>
+
+    <div class="offline-banner">
+      <strong>Clinical Reference:</strong> 2nd Edition (2026), Ministry of Health &amp; Medical Services. Tap <strong>Sync / Update</strong> while online to cache the latest searchable database for offline use.
+    </div>
+
+    <div class="controls-panel">
+      <div class="filter-grid">
+        <div class="input-wrap">
+          <input type="text" id="searchInput" placeholder="Search condition, pathogen, or antibiotic (e.g., meningitis, ceftriaxone)..." autocomplete="off" />
+          <button type="button" class="clear-btn" id="clearBtn" aria-label="Clear search">×</button>
+        </div>
+        <select id="systemFilter">
+          <option value="">All Body Systems / Chapters</option>
+        </select>
+      </div>
+      <div class="pop-filters" id="popFilters">
+        <button type="button" class="pop-btn active" data-pop="">All Ages</button>
+        <button type="button" class="pop-btn" data-pop="Adult">Adult</button>
+        <button type="button" class="pop-btn" data-pop="Pediatric">Pediatric / Neonate</button>
+        <button type="button" class="pop-btn" data-pop="SHOW_ALL">Browse All Sections</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div id="resultCount"></div>
+    </div>
+
+    <div class="results-grid" id="results"></div>
+  </div>
+
+  <script>
+    let ENTRIES = [];
+    let PDF_FILE = "solomon-islands-antibiotic-guidelines-2026.pdf";
+    let GUIDELINE_VERSION = "2nd Edition, 2026";
+    let selectedPop = "";
+    let showAll = false;
+
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const systemFilter = document.getElementById("systemFilter");
+    const resultsDiv = document.getElementById("results");
+    const resultCount = document.getElementById("resultCount");
+    const versionLine = document.getElementById("versionLine");
+    const syncBtn = document.getElementById("syncBtn");
+    const netStatus = document.getElementById("netStatus");
+    const pdfLink = document.getElementById("pdfLink");
+
+    function updateOnlineStatus() {
+      if (navigator.onLine) {
+        netStatus.textContent = "Online";
+        netStatus.classList.remove("offline");
+        syncBtn.disabled = false;
+      } else {
+        netStatus.textContent = "Offline Mode";
+        netStatus.classList.add("offline");
+        syncBtn.disabled = true;
+      }
+    }
+    window.addEventListener("online", updateOnlineStatus);
+    window.addEventListener("offline", updateOnlineStatus);
+    updateOnlineStatus();
+
+    function escapeHTML(str) {
+      return (str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function updateVersionDisplay() {
+      const synced = localStorage.getItem("abx_last_synced");
+      versionLine.textContent = synced ? `${GUIDELINE_VERSION} • Synced ${synced}` : GUIDELINE_VERSION;
+    }
+
+    async function loadGuidelines(force = false) {
+      if (force && navigator.onLine) {
+        syncBtn.disabled = true;
+        syncBtn.textContent = "Syncing...";
+      }
+      try {
+        const url = force ? `antibiotics.json?t=${Date.now()}` : "antibiotics.json";
+        const res = await fetch(url, force ? { cache: "no-store" } : {});
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        ENTRIES = data.entries || [];
+        if (data.version) GUIDELINE_VERSION = data.version;
+        if (data.pdf_filename) {
+          PDF_FILE = data.pdf_filename;
+          pdfLink.href = PDF_FILE;
+        }
+
+        const systems = [...new Set(ENTRIES.map(e => e.system).filter(Boolean))];
+        systemFilter.innerHTML = '<option value="">All Body Systems / Chapters</option>' +
+          systems.map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join("");
+
+        if (force && navigator.onLine) {
+          const now = new Date().toLocaleDateString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+          localStorage.setItem("abx_last_synced", now);
+          if ("caches" in window) {
+            const cache = await caches.open("clinical-hub-cache");
+            await cache.put("./antibiotics/antibiotics.json", new Response(JSON.stringify(data)));
+          }
+        }
+        updateVersionDisplay();
+        render();
+      } catch (e) {
+        resultsDiv.innerHTML = `<div class="empty">Unable to load <strong>antibiotics.json</strong>. Run <code>build_antibiotics_json.py</code> on your guideline text file and place <code>antibiotics.json</code> in this folder.</div>`;
+      } finally {
+        syncBtn.disabled = !navigator.onLine;
+        syncBtn.textContent = "↻ Sync / Update";
+      }
+    }
+
+    document.getElementById("popFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".pop-btn");
+      if (!btn) return;
+      const val = btn.dataset.pop;
+      if (val === "SHOW_ALL") {
+        showAll = !showAll;
+        btn.classList.toggle("active", showAll);
+      } else {
+        document.querySelectorAll('.pop-btn:not([data-pop="SHOW_ALL"])').forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedPop = val;
+      }
+      render();
+    });
+
+    searchInput.addEventListener("input", () => {
+      clearBtn.style.display = searchInput.value ? "block" : "none";
+      render();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearBtn.style.display = "none";
+      searchInput.focus();
+      render();
+    });
+
+    systemFilter.addEventListener("change", render);
+    syncBtn.addEventListener("click", () => loadGuidelines(true));
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const sys = systemFilter.value;
+
+      if (!q && !sys && !selectedPop && !showAll) {
+        resultCount.textContent = `${ENTRIES.length} guideline sections indexed`;
+        resultsDiv.innerHTML = `<div class="empty">Search a condition or antibiotic above, pick a body system, or tap <strong>Browse All Sections</strong>.</div>`;
+        return;
+      }
+
+      const matches = ENTRIES.filter(item => {
+        if (sys && item.system !== sys) return false;
+        if (selectedPop && item.population !== "Both" && item.population !== selectedPop) return false;
+        if (!q) return true;
+        const hay = `${item.condition} ${item.chapter} ${item.system} ${item.regimen} ${item.details}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const displayLimit = 60;
+      const sliced = matches.slice(0, displayLimit);
+      resultCount.textContent = matches.length > displayLimit
+        ? `Showing top ${displayLimit} of ${matches.length} matching sections (refine search to narrow down)`
+        : `Showing ${matches.length} matching section${matches.length === 1 ? "" : "s"}`;
+
+      if (!sliced.length) {
+        resultsDiv.innerHTML = `<div class="empty">No matching guideline sections found. Try a broader search term or reset filters.</div>`;
+        return;
+      }
+
+      resultsDiv.innerHTML = sliced.map(item => {
+        const shortDetails = item.details.length > 360 ? item.details.slice(0, 360) + "..." : item.details;
+        const hasMore = item.details.length > 360;
+        return `
+          <div class="card">
+            <div class="card-meta">
+              <span class="badge">${escapeHTML(item.system)}</span>
+              <span class="badge pop">${item.population === "Both" ? "Adult & Paed" : escapeHTML(item.population)}</span>
+              <a href="${escapeHTML(PDF_FILE)}#page=${item.page}" target="_blank" rel="noopener" class="badge page" title="Open original PDF at page ${item.page}">PDF p.${item.page} ↗</a>
+            </div>
+            <h2>${escapeHTML(item.condition)}</h2>
+            <div class="chapter-sub">${escapeHTML(item.chapter)}</div>
+            ${item.regimen ? `<div class="regimen-box">${escapeHTML(item.regimen)}</div>` : ""}
+            <div class="details-text" data-full="${escapeHTML(item.details)}" data-short="${escapeHTML(shortDetails)}">${escapeHTML(shortDetails)}</div>
+            ${hasMore ? `<button type="button" class="expand-btn" onclick="toggleDetails(this)">Show full guidance ▾</button>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleDetails(btn) {
+      const box = btn.previousElementSibling;
+      const expanded = btn.dataset.expanded === "true";
+      box.textContent = expanded ? box.dataset.short : box.dataset.full;
+      btn.textContent = expanded ? "Show full guidance ▾" : "Show less ▴";
+      btn.dataset.expanded = (!expanded).toString();
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("../sw.js");
+    }
+    loadGuidelines(false);
+  </script>
+</body>
+</html>
