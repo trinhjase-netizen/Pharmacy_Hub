@@ -4,75 +4,260 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
   <title>Medicines Information Hub</title>
   <style>
     :root {
-      --bg: #f4f7f9; --card: #ffffff; --text: #1e293b; --muted: #64748b;
-      --primary: #0f766e; --primary-dark: #115e59; --border: #cbd5e1;
-      --banner-bg: #fffbeb; --banner-border: #fde68a; --banner-text: #92400e;
-      --tip-border: #e2e8f0;
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: #f0fdfa;
+      --border: #cbd5e1;
+      --badge-bg: #ccfbf1;
+      --badge-text: #115e59;
+      --banner-bg: #fffbeb;
+      --banner-border: #fde68a;
+      --banner-text: #92400e;
     }
+
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
-        --primary: #14b8a6; --primary-dark: #2dd4bf; --border: #334155;
-        --banner-bg: #451a03; --banner-border: #78350f; --banner-text: #fde68a;
-        --tip-border: #334155;
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #14b8a6;
+        --primary-soft: rgba(20, 184, 166, 0.14);
+        --border: #334155;
+        --badge-bg: rgba(20, 184, 166, 0.2);
+        --badge-text: #5eead4;
+        --banner-bg: rgba(245, 158, 11, 0.14);
+        --banner-border: rgba(251, 191, 36, 0.3);
+        --banner-text: #fde68a;
       }
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); margin: 0; padding: 16px; }
-    .container { max-width: 1120px; width: 100%; margin: 0 auto; }
 
-    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
-    .title-group h1 { font-size: clamp(1.35rem, 2.5vw, 1.65rem); margin: 0; color: var(--primary); line-height: 1.25; }
-    .subtitle { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    .header-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
-    .status { font-size: 0.72rem; padding: 3px 9px; border-radius: 12px; font-weight: 600; background: #ccfbf1; color: #115e59; }
-    .status.offline { background: #fef3c7; color: #92400e; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(36px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      line-height: 1.45;
+    }
 
-    .sync-btn { display: inline-flex; align-items: center; gap: 5px; background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 0.78rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
-    .sync-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
-    .sync-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .sync-msg { font-size: 0.75rem; color: var(--primary); font-weight: 600; min-height: 1em; text-align: right; }
+    .container {
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+    }
 
-    .offline-banner { background: var(--banner-bg); border: 1px solid var(--banner-border); border-left: 4px solid #f59e0b; color: var(--banner-text); padding: 10px 12px; border-radius: 8px; font-size: 0.84rem; line-height: 1.4; margin-bottom: 18px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
 
-    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-    .tool-card { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--border); border-left: 6px solid var(--primary); border-radius: 12px; padding: 16px; text-decoration: none; color: inherit; box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: transform 0.12s ease, box-shadow 0.12s ease; }
-    .tool-card:active { transform: scale(0.99); }
-    .tool-card:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    .tool-card.eml { border-left-color: #1e3a8a; }
-    .tool-card.renal { border-left-color: #146f91; }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.6vw, 1.65rem);
+      color: var(--primary);
+      line-height: 1.2;
+    }
 
-    .tool-icon { width: 46px; height: 46px; border-radius: 10px; background: #f0fdfa; color: #0f766e; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0; }
-    .tool-card.eml .tool-icon { background: #eff6ff; color: #1e3a8a; }
-    .tool-card.renal .tool-icon { background: #eaf5fa; color: #146f91; }
+    .subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
 
-    .tool-info { flex: 1; }
-    .tool-info h2 { margin: 0 0 4px 0; font-size: 1.08rem; color: var(--text); }
-    .tool-info p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
-    .arrow { font-size: 1.2rem; color: var(--muted); font-weight: 700; }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-    .install-tip { margin-top: 22px; background: var(--card); border: 1px solid var(--tip-border); border-radius: 10px; padding: 12px 14px; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
-    .install-tip strong { color: var(--text); }
+    .status {
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .status.offline {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .sync-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sync-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .sync-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .offline-banner {
+      background: var(--banner-bg);
+      border: 1px solid var(--banner-border);
+      border-left: 4px solid #f59e0b;
+      color: var(--banner-text);
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      margin-bottom: 16px;
+    }
+
+    .tool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tool-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 15px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .tool-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .icon-badge {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.02em;
+    }
+
+    .tool-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tool-info h2 {
+      margin: 0 0 3px 0;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .tool-info p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .chevron {
+      font-size: 1.35rem;
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .install-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .install-box strong.title {
+      display: block;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+    }
+
+    .install-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .install-box li {
+      margin-bottom: 4px;
+    }
+
+    .install-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .sync-status-line {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 6px;
+      min-height: 1.1em;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="title-group">
+      <div>
         <h1>Medicines Information Hub</h1>
-        <div class="subtitle" id="lastSyncText">Offline-Ready Ward Tools</div>
+        <div class="subtitle">Offline-Ready Ward Tools</div>
+        <div class="sync-status-line" id="syncStatus"></div>
       </div>
-      <div class="header-actions">
+      <div class="header-controls">
         <span class="status" id="netStatus">Online</span>
-        <button class="sync-btn" id="syncBtn">↻ Sync All Tools</button>
-        <div class="sync-msg" id="syncMsg"></div>
+        <button type="button" class="sync-btn" id="syncAllBtn">↻ Sync All Tools</button>
       </div>
     </header>
 
@@ -80,129 +265,130 @@
       <strong>Offline Access:</strong> Once opened online, all tools work without internet. Tap <strong>Sync All Tools</strong> when connected to pull the latest updates.
     </div>
 
-    <div class="tools-grid">
-      <a href="parenteral/index.html" class="tool-card">
-        <div class="tool-icon">IV</div>
+    <div class="tool-list">
+      <a href="./parenteral/index.html" class="tool-card">
+        <div class="icon-badge">IV</div>
         <div class="tool-info">
           <h2>Parenteral Drug Administration Guide</h2>
           <p>Reconstitution, dilution, rates &amp; compatibility by route (IV, IM, Subcut)</p>
         </div>
-        <span class="arrow">›</span>
+        <span class="chevron">›</span>
       </a>
 
-      <a href="eml/index.html" class="tool-card eml">
-        <div class="tool-icon">EML</div>
+      <a href="./eml/index.html" class="tool-card">
+        <div class="icon-badge">EML</div>
         <div class="tool-info">
           <h2>EML Search Tool</h2>
           <p>Essential Medicines List lookup, formulations &amp; clinical notes</p>
         </div>
-        <span class="arrow">›</span>
+        <span class="chevron">›</span>
       </a>
 
-      <a href="renal-dosing/renal-dosing.html" class="tool-card renal">
-        <div class="tool-icon">CrCl</div>
+      <a href="./renal-dosing/renal-dosing.html" class="tool-card">
+        <div class="icon-badge">CrCl</div>
         <div class="tool-info">
           <h2>Antimicrobial Renal Dosing</h2>
           <p>CrCl dosing adjustments, intermittent haemodialysis &amp; peritoneal dialysis (Appendix 4)</p>
         </div>
-        <span class="arrow">›</span>
+        <span class="chevron">›</span>
+      </a>
+
+      <a href="./antibiotics/index.html" class="tool-card">
+        <div class="icon-badge">ABX</div>
+        <div class="tool-info">
+          <h2>Solomon Islands Antibiotic Guidelines</h2>
+          <p>Empiric &amp; directed antimicrobial regimens by body system, adult &amp; paediatric dosing (2nd Ed. 2026)</p>
+        </div>
+        <span class="chevron">›</span>
       </a>
     </div>
 
-    <div class="install-tip">
-      <strong>Install as App on Any Device:</strong><br>
-      • <strong>iPhone / iPad (Safari):</strong> Tap <em>Share</em> → <em>Add to Home Screen</em><br>
-      • <strong>Android (Chrome / Samsung):</strong> Tap <em>Menu (⋮ / ≡)</em> → <em>Install app</em> / <em>Add to Home screen</em><br>
-      • <strong>Desktop (Chrome / Edge):</strong> Click the <em>Install icon</em> in the address bar
+    <div class="install-box">
+      <strong class="title">Install as App on Any Device:</strong>
+      <ul>
+        <li><strong>iPhone / iPad (Safari):</strong> Tap <em>Share</em> → <em>Add to Home Screen</em></li>
+        <li><strong>Android (Chrome / Samsung):</strong> Tap <em>Menu (⋮ / ≡)</em> → <em>Install app</em> / <em>Add to Home screen</em></li>
+        <li><strong>Desktop (Chrome / Edge):</strong> Click the <em>Install icon</em> in the address bar</li>
+      </ul>
     </div>
   </div>
 
   <script>
-    const netStatus = document.getElementById('netStatus');
-    const syncBtn = document.getElementById('syncBtn');
-    const syncMsg = document.getElementById('syncMsg');
-    const lastSyncText = document.getElementById('lastSyncText');
+    const netStatus = document.getElementById("netStatus");
+    const syncAllBtn = document.getElementById("syncAllBtn");
+    const syncStatus = document.getElementById("syncStatus");
+
+    const ALL_ASSETS = [
+      "./",
+      "./index.html",
+      "./manifest.json",
+      "./parenteral/index.html",
+      "./parenteral/drugs.csv",
+      "./eml/index.html",
+      "./eml/eml.csv",
+      "./renal-dosing/renal-dosing.html",
+      "./renal-dosing/renal-dosing.css",
+      "./renal-dosing/renal-data.js",
+      "./renal-dosing/renal-app.js",
+      "./antibiotics/index.html",
+      "./antibiotics/antibiotics.json"
+    ];
 
     function updateOnlineStatus() {
       if (navigator.onLine) {
         netStatus.textContent = "Online";
         netStatus.classList.remove("offline");
-        syncBtn.disabled = false;
+        syncAllBtn.disabled = false;
       } else {
         netStatus.textContent = "Offline Mode";
         netStatus.classList.add("offline");
-        syncBtn.disabled = true;
+        syncAllBtn.disabled = true;
       }
     }
-    window.addEventListener('online', updateOnlineStatus);
-    window.addEventListener('offline', updateOnlineStatus);
+
+    window.addEventListener("online", updateOnlineStatus);
+    window.addEventListener("offline", updateOnlineStatus);
     updateOnlineStatus();
 
-    const savedSync = localStorage.getItem('hub_last_synced');
-    if (savedSync) {
-      lastSyncText.textContent = `Last synced: ${savedSync}`;
+    const lastSynced = localStorage.getItem("hub_last_synced");
+    if (lastSynced) {
+      syncStatus.textContent = `Last synced: ${lastSynced}`;
     }
 
-    async function syncAllTools(isManual = false) {
+    syncAllBtn.addEventListener("click", async () => {
       if (!navigator.onLine) return;
-      if (isManual) {
-        syncBtn.disabled = true;
-        syncMsg.textContent = "Syncing...";
-      }
-
-      const filesToRefresh = [
-        './',
-        './index.html',
-        './manifest.json',
-        './parenteral/index.html',
-        './parenteral/drugs.csv',
-        './eml/index.html',
-        './eml/eml.csv',
-        './renal-dosing/renal-dosing.html',
-        './renal-dosing/renal-dosing.css',
-        './renal-dosing/renal-app.js',
-        './renal-dosing/renal-dosing.csv'
-      ];
+      syncAllBtn.disabled = true;
+      syncAllBtn.textContent = "Syncing...";
+      syncStatus.textContent = "Updating offline cache...";
 
       try {
-        if ('caches' in window) {
-          const cache = await caches.open('clinical-hub-cache');
-          await Promise.allSettled(
-            filesToRefresh.map(async url => {
-              const res = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
-              if (res.ok) {
-                await cache.put(url, res.clone());
-              }
-            })
-          );
-        }
-
-        const nowStr = new Date().toLocaleDateString(undefined, {
-          day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        const cache = await caches.open("clinical-hub-cache-v2");
+        await Promise.all(
+          ALL_ASSETS.map(async url => {
+            const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
+            if (res.ok) {
+              await cache.put(url, res);
+            }
+          })
+        );
+        const now = new Date().toLocaleDateString(undefined, {
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit"
         });
-        localStorage.setItem('hub_last_synced', nowStr);
-        lastSyncText.textContent = `Last synced: ${nowStr}`;
-
-        if (isManual) {
-          syncMsg.textContent = "All tools updated ✓";
-          setTimeout(() => { syncMsg.textContent = ""; }, 3000);
-        }
-      } catch (e) {
-        if (isManual) {
-          syncMsg.textContent = "Sync error";
-          setTimeout(() => { syncMsg.textContent = ""; }, 3000);
-        }
+        localStorage.setItem("hub_last_synced", now);
+        syncStatus.textContent = `All tools synced (${now})`;
+      } catch (err) {
+        syncStatus.textContent = "Some files could not be synced. Check connection and try again.";
       } finally {
-        if (isManual) syncBtn.disabled = false;
+        syncAllBtn.disabled = !navigator.onLine;
+        syncAllBtn.textContent = "↻ Sync All Tools";
       }
-    }
+    });
 
-    syncBtn.addEventListener('click', () => syncAllTools(true));
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').then(() => {
-        if (navigator.onLine) syncAllTools(false);
-      });
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
     }
   </script>
 </body>

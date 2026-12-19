@@ -1,4 +1,4 @@
-const CACHE_NAME = 'clinical-hub-cache';
+const CACHE_NAME = 'clinical-hub-cache-v2';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,9 @@ const PRECACHE_ASSETS = [
   './renal-dosing/renal-dosing.html',
   './renal-dosing/renal-dosing.css',
   './renal-dosing/renal-data.js',
-  './renal-dosing/renal-app.js'
+  './renal-dosing/renal-app.js',
+  './antibiotics/index.html',
+  './antibiotics/antibiotics.json'
 ];
 
 self.addEventListener('install', event => {
